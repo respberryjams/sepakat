@@ -1,8 +1,13 @@
-const CACHE = 'nm-reunion-v2';
+const CACHE = 'nm-reunion-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Simpan setiap fail secara berasingan: satu fail hilang tak akan halang service worker daripada aktif
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => Promise.all(SHELL.map(u => c.add(u).catch(err => console.warn('Tak dapat simpan', u, err)))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
