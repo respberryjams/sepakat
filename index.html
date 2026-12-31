@@ -608,6 +608,10 @@ html,body{touch-action:pan-x pan-y;}
 <input type="file" id="qrFileInput" accept="image/jpeg,image/png,image/webp" hidden>
 <div class="toast" id="toast"></div>
 
+<button id="pasangBtn">📲 Pasang App</button>
+<div id="pasangHint">Di iPhone: tekan ikon Kongsi (Share) di bawah, kemudian pilih <b>Add to Home Screen</b>.
+<button onclick="this.parentElement.style.display='none'" style="float:right;border:0;background:none;font-size:16px;cursor:pointer">✕</button></div>
+
 <script>
 const $ = s => document.querySelector(s);
 const RM = n => 'RM' + Number(n||0).toLocaleString('en-MY');
@@ -1506,6 +1510,7 @@ if (fbRef) {
 (function installButton(){
   const btn = document.getElementById('pasangBtn');
   const hint = document.getElementById('pasangHint');
+  if (!btn || !hint) return;
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (isStandalone) return;
   let deferred = null;
@@ -1540,8 +1545,5 @@ if ('serviceWorker' in navigator) {
 
 renderAll();
 </script>
-<button id="pasangBtn">📲 Pasang App</button>
-<div id="pasangHint">Di iPhone: tekan ikon Kongsi (Share) di bawah, kemudian pilih <b>Add to Home Screen</b>.
-<button onclick="this.parentElement.style.display='none'" style="float:right;border:0;background:none;font-size:16px;cursor:pointer">✕</button></div>
 </body>
 </html>
