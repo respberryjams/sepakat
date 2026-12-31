@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nik Mat Family Reunion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#fff1d6;--card:#fffdf6;--ink:#1a1410;--mut:#5e4d3f;
+  --acc:#ff5a36;--acc2:#2ec4b6;--yel:#ffc23c;--ink-soft:#2b211a;
+  --line:#1a1410;--ok:#00875a;--warn:#e11d48;--shadow:#1a1410;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#140f0d;--card:#211915;--ink:#fff1d6;--mut:#cdb89d;
+  --acc:#ff7a5c;--acc2:#2ec4b6;--yel:#ffc23c;--ink-soft:#2e231d;
+  --line:#fff1d6;--ok:#3ee09a;--warn:#ff6b8a;--shadow:#000000;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#140f0d;--card:#211915;--ink:#fff1d6;--mut:#cdb89d;
+    --acc:#ff7a5c;--acc2:#2ec4b6;--yel:#ffc23c;--ink-soft:#2e231d;
+    --line:#fff1d6;--ok:#3ee09a;--warn:#ff6b8a;--shadow:#000000;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:20px}
+body{
+  margin:0;
+  font-family:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(26,20,16,.12) 1.2px,transparent 1.2px);
+  background-size:18px 18px;
+  color:var(--ink);
+  min-height:100vh;
+  line-height:1.45;
+  padding-top:env(safe-area-inset-top,0px);
+}
+:root[data-theme="dark"] body{
+  background-image:radial-gradient(rgba(255,241,214,.08) 1.2px,transparent 1.2px);
+}
+
+/* === HEADER / BANNER PROFESIONAL === */
+header{
+  background:var(--acc);
+  background-size:cover;
+  background-position:50% 50%;
+  background-repeat:no-repeat;
+  color:#1a1410;
+  border-bottom:3px solid #1a1410;
+  border-radius:0 0 32px 32px;
+  padding:18px 18px 22px;
+  position:relative;
+  overflow:hidden;
+  min-height:195px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  transition:background-color .25s ease;
+}
+header:before{
+  content:"";position:absolute;width:190px;height:190px;
+  border-radius:50%;background:var(--yel);border:3px solid #1a1410;
+  right:-60px;top:-70px;pointer-events:none;z-index:0;
+}
+header.has-img:before{display:none}
+header.has-img:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(20,15,13,calc(var(--hdr-dim,0.48) * 0.55)) 0%,
+    rgba(20,15,13,calc(var(--hdr-dim,0.48) * 0.85)) 55%,
+    rgba(20,15,13,calc(var(--hdr-dim,0.48) * 1.18)) 100%
+  );
+  z-index:1;pointer-events:none;
+}
+
+.hdr-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  position:relative;
+  z-index:2;
+}
+.pill-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#1a1410;color:#fff1d6;
+  font-size:.68rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+header.has-img .pill-badge{
+  background:rgba(20,15,13,.62);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.28);
+}
+
+/* Kumpulan butang setting dalam satu kapsul kemas */
+.hdr-btns{
+  display:flex;align-items:center;gap:4px;
+  padding:4px;border-radius:14px;
+  background:rgba(255,253,246,.92);
+  border:2px solid #1a1410;
+  box-shadow:3px 3px 0 #1a1410;
+}
+header.has-img .hdr-btns{
+  background:rgba(20,15,13,.58);
+  border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+}
+.icon-btn{
+  width:32px;height:32px;border-radius:10px;
+  border:0;background:transparent;color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;font-size:.95rem;
+  transition:background .15s ease,transform .12s ease;
+}
+.icon-btn:hover{background:rgba(0,0,0,.08)}
+header.has-img .icon-btn{color:#fffdf6}
+header.has-img .icon-btn:hover{background:rgba(255,255,255,.18)}
+.icon-btn:active{transform:scale(.92)}
+
+.hdr-content{position:relative;z-index:2;margin-top:4px}
+header h1{
+  font-size:1.78rem;font-weight:800;line-height:1.05;letter-spacing:-.7px;
+  text-transform:uppercase;margin:0 0 6px;color:#1a1410;max-width:96%;
+}
+header p{margin:0;color:#1a1410;font-weight:700;font-size:.85rem;opacity:.92}
+header.has-img h1, header.has-img p{
+  color:#fffdf6;
+  text-shadow:0 2px 12px rgba(0,0,0,.6);
+}
+
+/* Trip Switcher */
+.trip-bar{
+  position:relative;z-index:2;
+  display:flex;align-items:stretch;gap:8px;
+}
+.trip-select{
+  flex:1;min-width:0;height:40px;padding:0 12px;border-radius:12px;
+  border:2px solid #1a1410;background:#fffdf6;color:#1a1410;
+  font-family:inherit;font-size:.84rem;font-weight:800;
+  box-shadow:3px 3px 0 #1a1410;cursor:pointer;
+}
+.trip-add-btn{
+  height:40px;padding:0 14px;border-radius:12px;border:2px solid #1a1410;
+  background:#1a1410;color:#fff1d6;font-family:inherit;white-space:nowrap;
+  font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.3);
+}
+header.has-img .trip-select{
+  background:rgba(255,253,246,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+header.has-img .trip-add-btn{
+  background:var(--acc);color:#1a1410;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+.trip-add-btn:active{transform:translate(1px,1px)}
+
+main{padding:12px 14px 110px;max-width:760px;margin:0 auto}
+section{display:none}
+section.on{display:block;animation:up .28s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+nav{
+  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  left:50%;transform:translateX(-50%);
+  width:calc(100% - 20px);max-width:560px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  padding:6px;background:#1a1410;border-radius:24px;
+  border:2px solid #1a1410;
+  box-shadow:0 12px 28px rgba(0,0,0,.32);z-index:30;
+}
+nav button{
+  background:transparent;border:0;color:#fff1d6;
+  padding:8px 2px;border-radius:16px;font-family:inherit;
+  font-size:.66rem;font-weight:700;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+nav button svg{width:18px;height:18px}
+nav button.on{background:var(--acc2);color:#1a1410}
+
+.card{
+  background:var(--card);border:2px solid var(--line);
+  border-radius:22px;box-shadow:5px 5px 0 var(--shadow);
+  padding:16px;margin:16px 2px;
+}
+.card h2{
+  font-size:1rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.3px;margin:0 0 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+  background:var(--card);border:2px solid var(--line);
+  border-radius:18px;box-shadow:4px 4px 0 var(--shadow);padding:14px;
+}
+.stat.mint{background:var(--acc2);color:#1a1410}
+.stat.yel{background:var(--yel);color:#1a1410}
+.stat b{display:block;font-size:1.4rem;font-weight:800;line-height:1.1}
+.stat span{font-size:.76rem;font-weight:700;opacity:.85}
+
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.count div{
+  border:2px solid var(--line);background:var(--acc2);color:#1a1410;
+  border-radius:16px;box-shadow:3px 3px 0 var(--shadow);padding:12px 4px;
+}
+.count div:nth-child(2){background:var(--yel)}
+.count div:nth-child(3){background:#fffdf6}
+.count strong{display:block;font-size:1.65rem;font-weight:800;line-height:1}
+.count small{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+
+/* === KOTAK TARIKH PILIHAN CANTIK === */
+.date-ticket{
+  margin-top:12px;
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg);
+  border:2px solid var(--line);
+  border-radius:16px;
+  padding:11px 12px;
+  box-shadow:3px 3px 0 var(--shadow);
+}
+.date-ico{
+  width:42px;height:42px;flex:0 0 42px;
+  border-radius:12px;
+  background:var(--acc);color:#1a1410;
+  border:2px solid var(--line);
+  display:grid;place-items:center;
+  font-size:1.15rem;
+  box-shadow:2px 2px 0 #1a1410;
+}
+.date-info{flex:1;min-width:0}
+.date-info .d-row{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.date-info b{
+  font-size:.9rem;font-weight:800;line-height:1.25;
+}
+.date-info small{
+  display:block;font-size:.76rem;color:var(--mut);
+  font-weight:600;margin-top:2px;line-height:1.3;
+}
+.date-pill{
+  font-size:.58rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  background:var(--yel);color:#1a1410;
+  border:1.5px solid #1a1410;border-radius:999px;
+  padding:2px 7px;
+}
+.date-edit-box{
+  background:var(--bg);border:2px dashed var(--line);
+  border-radius:14px;padding:12px;
+  display:flex;flex-direction:column;gap:6px;
+}
+
+.bar{height:16px;border:2px solid var(--line);background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.bar i{
+  display:block;height:100%;border-radius:99px;transition:width .4s ease;
+  background:repeating-linear-gradient(45deg,var(--acc) 0 8px,var(--yel) 8px 16px);
+}
+.prog{font-size:.82rem;font-weight:700;display:flex;justify-content:space-between;color:var(--mut)}
+
+.row{
+  display:flex;align-items:center;gap:10px;padding:11px 0;
+  border-bottom:2px dotted var(--line);
+}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:.94rem}
+.row .t small{color:var(--mut);font-size:.8rem}
+.amt{font-weight:800;white-space:nowrap;font-size:.94rem}
+
+.tag{
+  display:inline-block;border:2px solid var(--line);font-weight:800;
+  text-transform:uppercase;font-size:.62rem;letter-spacing:.5px;
+  background:var(--yel);color:#1a1410;padding:2px 8px;border-radius:99px;margin-top:4px;
+}
+.tag.ok{background:var(--ok);color:#fff}
+.tag.warn{background:var(--warn);color:#fff}
+
+/* === AJK REUNION === */
+.ajk-hero{
+  background:#1a1410;color:#fff1d6;
+  border:2px solid var(--line);border-radius:18px;
+  padding:14px;margin-bottom:12px;
+  box-shadow:4px 4px 0 var(--acc);
+}
+.ajk-hero-label{
+  display:inline-block;background:var(--acc);color:#1a1410;
+  font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;
+  padding:2px 8px;border-radius:6px;margin-bottom:10px;
+}
+.ajk-lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ajk-lead-card{
+  background:#2b211a;border:1.5px solid #4a3a2e;
+  border-radius:14px;padding:11px;display:flex;align-items:center;gap:10px;
+}
+.ajk-avatar{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;
+  display:grid;place-items:center;font-weight:800;font-size:1rem;
+  border:2px solid #1a1410;box-shadow:2px 2px 0 rgba(0,0,0,.45);
+}
+.ajk-lead-card small{display:block;font-size:.62rem;color:#ffc23c;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.ajk-lead-card b{display:block;font-size:.9rem;color:#fff1d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ajk-sub-title{
+  font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;
+  color:var(--mut);margin:14px 2px 8px;display:flex;align-items:center;gap:6px;
+}
+.ajk-sub-title:after{content:"";flex:1;height:2px;background:var(--line);opacity:.2}
+.ajk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ajk-member{
+  position:relative;background:var(--bg);
+  border:2px solid var(--line);border-radius:16px;
+  padding:11px 10px 11px 12px;box-shadow:3px 3px 0 var(--shadow);
+  display:flex;align-items:center;gap:9px;overflow:hidden;
+}
+.ajk-member:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--stripe,var(--acc2))}
+.ajk-mini-av{
+  width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;font-size:.86rem;
+  color:#1a1410;background:var(--stripe,var(--acc2));border:2px solid var(--line);
+}
+.ajk-member small{display:block;font-size:.6rem;color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.ajk-member b{display:block;font-size:.88rem;line-height:1.25}
+
+/* === KAD AKAUN BANK === */
+.ajk-bank{
+  margin-top:12px;background:var(--yel);color:#1a1410;
+  border:2px solid var(--line);border-radius:18px;
+  box-shadow:4px 4px 0 var(--shadow);padding:14px;
+}
+.bank-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.bank-info small{display:block;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;opacity:.85}
+.bank-info b{display:block;font-size:1.05rem;font-weight:800;margin-top:2px}
+.bank-acc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.bank-acc-num{font-family:ui-monospace,monospace;font-size:.95rem;font-weight:800;letter-spacing:.5px;background:rgba(255,255,255,.55);padding:2px 8px;border-radius:8px;border:1.5px solid #1a1410}
+.bank-holder{font-size:.8rem;font-weight:700;opacity:.9;margin-top:3px}
+.bank-qr-box{
+  display:flex;align-items:center;gap:12px;margin-top:12px;
+  padding-top:10px;border-top:2px dashed rgba(26,20,16,.28);flex-wrap:wrap;
+}
+.qr-thumb{width:72px;height:72px;border-radius:12px;object-fit:cover;border:2px solid #1a1410;background:#fff;cursor:pointer;box-shadow:2px 2px 0 #1a1410}
+.qr-empty{width:72px;height:72px;border-radius:12px;border:2px dashed #1a1410;background:rgba(255,255,255,.45);display:grid;place-items:center;font-size:.68rem;font-weight:800;text-align:center;line-height:1.1;cursor:pointer}
+.bank-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+.mini-btn{
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:4px 9px;font-family:inherit;
+  font-size:.7rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 #1a1410;
+}
+.mini-btn.dark{background:#1a1410;color:#fff1d6;border-color:#1a1410}
+.mini-btn.acc{background:var(--acc);color:#1a1410;border-color:#1a1410}
+.mini-btn.warn{background:var(--warn);color:#fff;border-color:#1a1410}
+.mini-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #1a1410}
+
+.chk{
+  width:24px;height:24px;border-radius:8px;border:2px solid var(--line);
+  display:grid;place-items:center;flex:0 0 24px;cursor:pointer;
+  background:transparent;color:transparent;font-size:13px;font-weight:900;
+}
+.chk.on{background:var(--ok);border-color:var(--line);color:#fff}
+.chk-lbl{cursor:pointer;display:flex;gap:10px;align-items:center;flex:1;min-width:0}
+
+.day{
+  font-size:1.02rem;font-weight:800;text-transform:uppercase;color:#1a1410;
+  background:var(--acc2);display:inline-block;padding:5px 14px;
+  border:2px solid var(--line);border-radius:12px;
+  box-shadow:3px 3px 0 var(--shadow);margin:18px 2px 6px;
+}
+.slot{
+  background:var(--card);border:2px solid var(--line);border-radius:18px;
+  box-shadow:4px 4px 0 var(--shadow);padding:14px;margin:10px 2px;
+}
+.slot h3{color:var(--acc);font-weight:800;text-transform:uppercase;margin:0 0 6px;font-size:.9rem}
+.slot ul{margin:0;padding-left:18px}
+.slot li{margin:4px 0;font-size:.92rem}
+
+.search{
+  width:100%;padding:10px 12px;border-radius:12px;
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font-family:inherit;font-size:.9rem;font-weight:600;margin:5px 0 2px;
+}
+button.reset{
+  border:2px solid var(--line);box-shadow:3px 3px 0 var(--shadow);
+  border-radius:12px;font-weight:800;font-family:inherit;font-size:.8rem;
+  background:var(--yel);color:#1a1410;padding:8px 12px;cursor:pointer;margin-top:10px;
+}
+a.btn{
+  display:inline-block;margin-top:6px;font-size:.76rem;font-weight:800;
+  color:#1a1410;background:var(--yel);border:2px solid var(--line);
+  border-radius:10px;padding:4px 9px;text-decoration:none;box-shadow:2px 2px 0 var(--shadow);
+}
+.note{font-size:.8rem;color:var(--mut);margin:8px 2px}
+footer{text-align:center;color:var(--ink);font-size:.75rem;font-weight:700;opacity:.72;padding:12px 6px}
+
+/* Slider Kawalan Gambar Header */
+.banner-preview-box{
+  position:relative;width:100%;height:140px;border-radius:16px;
+  border:2px solid #1a1410;overflow:hidden;background:var(--acc);
+  background-repeat:no-repeat;margin-bottom:10px;
+}
+.banner-preview-box .pv-dim{
+  position:absolute;inset:0;background:rgba(26,20,16,0.48);pointer-events:none;
+}
+.banner-preview-box .pv-txt{
+  position:relative;z-index:2;padding:14px;color:#fffdf6;
+  font-weight:800;font-size:.95rem;text-transform:uppercase;
+  text-shadow:0 2px 8px rgba(0,0,0,.65);
+}
+.slider-row{margin:8px 0}
+.slider-row label{
+  display:flex;justify-content:space-between;font-size:.74rem;
+  font-weight:800;margin-bottom:2px;
+}
+.slider-row input[type=range]{
+  width:100%;accent-color:var(--acc);cursor:pointer;
+}
+
+.modal{
+  position:fixed;inset:0;background:rgba(20,15,13,.82);
+  display:none;align-items:center;justify-content:center;padding:18px;z-index:60;
+}
+.modal.on{display:flex}
+.modal-box{
+  width:100%;max-width:420px;background:var(--card);color:var(--ink);
+  border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 #1a1410;
+  padding:18px;max-height:90vh;overflow-y:auto;
+}
+.modal-box h3{margin:0 0 10px;font-size:1.05rem;text-transform:uppercase}
+.modal-qr-img{width:100%;border-radius:14px;border:2px solid #1a1410;background:#fff;display:block;margin-bottom:12px}
+
+.toast{
+  position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);
+  background:#1a1410;color:#fff1d6;border:2px solid var(--yel);
+  padding:8px 14px;border-radius:999px;font-size:.78rem;font-weight:800;
+  opacity:0;pointer-events:none;transition:all .22s ease;z-index:70;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+<header id="appHeader">
+  <div class="hdr-top">
+    <span class="pill-badge" id="hdrBadge">📅 3H2M · 10 Keluarga</span>
+    <div class="hdr-btns">
+      <button class="icon-btn" id="bannerBtn" aria-label="Gambar Header" title="Tukar &amp; Adjust Gambar Header">🖼️</button>
+      <button class="icon-btn" id="backupBtn" aria-label="Backup Data" title="Backup / Restore">💾</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Tukar tema" title="Mod Gelap/Terang">🌙</button>
+    </div>
+  </div>
+  <div class="hdr-content">
+    <h1 id="hdrTitle">Nik Mat Family Reunion 2027</h1>
+    <p id="hdrSub">Sasaran RM9,200 · 46 Peserta</p>
+  </div>
+  <div class="trip-bar">
+    <select class="trip-select" id="tripSelect" aria-label="Pilih Trip"></select>
+    <button class="trip-add-btn" id="newTripBtn">+ Trip Baru</button>
+  </div>
+</header>
+
+<main>
+  <section id="utama" class="on"></section>
+  <section id="bajet"></section>
+  <section id="tempat"></section>
+  <section id="aktiviti"></section>
+  <section id="checklist"></section>
+  <footer>Disimpan automatik dalam pelayar telefon ini. Guna 💾 untuk backup JSON.</footer>
+</main>
+
+<nav id="nav">
+  <button class="on" data-t="utama">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+    <span>Utama</span>
+  </button>
+  <button data-t="bajet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+    <span>Bajet</span>
+  </button>
+  <button data-t="tempat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span>Tempat</span>
+  </button>
+  <button data-t="aktiviti">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>Aktiviti</span>
+  </button>
+  <button data-t="checklist">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Semak</span>
+  </button>
+</nav>
+
+<!-- Modal Gambar Header / Banner + Custom Adjust -->
+<div class="modal" id="bannerModal">
+  <div class="modal-box">
+    <h3>Gambar Header Trip</h3>
+    <p class="note" style="margin-top:0">Muat naik gambar dan laraskan zum, posisi kiri/kanan, atas/bawah serta kegelapan.</p>
+    <div id="bannerPreviewWrap"></div>
+    <div id="bannerControls" style="display:none;margin-bottom:12px">
+      <div class="slider-row">
+        <label><span>Zum Gambar</span><span id="valZoom">100%</span></label>
+        <input type="range" id="rngZoom" min="100" max="250" step="1" value="100">
+      </div>
+      <div class="slider-row">
+        <label><span>Posisi Kiri / Kanan</span><span id="valPosX">50%</span></label>
+        <input type="range" id="rngPosX" min="0" max="100" step="1" value="50">
+      </div>
+      <div class="slider-row">
+        <label><span>Posisi Atas / Bawah</span><span id="valPosY">50%</span></label>
+        <input type="range" id="rngPosY" min="0" max="100" step="1" value="50">
+      </div>
+      <div class="slider-row">
+        <label><span>Gelapkan Latar (Overlay)</span><span id="valDim">48%</span></label>
+        <input type="range" id="rngDim" min="0" max="85" step="1" value="48">
+      </div>
+      <button class="mini-btn" id="bannerResetPosBtn" style="margin-top:4px">↺ Reset Posisi</button>
+    </div>
+    <div class="bank-actions" style="justify-content:flex-end">
+      <button class="mini-btn acc" id="bannerUploadBtn">⬆ Pilih Gambar</button>
+      <button class="mini-btn warn" id="bannerDelBtn" style="display:none">🗑 Padam</button>
+      <button class="mini-btn dark" id="bannerCloseBtn">Simpan &amp; Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah Trip Baru -->
+<div class="modal" id="newTripModal">
+  <div class="modal-box">
+    <h3>Tambah Trip Baru</h3>
+    <small style="font-weight:800">Nama Trip / Reunion</small>
+    <input class="search" id="ntTitle" placeholder="Contoh: Nik Mat Family Day 2028">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+      <div>
+        <small style="font-weight:800">Tarikh Mula</small>
+        <input class="search" id="ntStart" type="date">
+      </div>
+      <div>
+        <small style="font-weight:800">Tarikh Tamat</small>
+        <input class="search" id="ntEnd" type="date">
+      </div>
+    </div>
+    <small style="font-weight:800;display:block;margin-top:6px">Nota Tarikh (Pilihan)</small>
+    <input class="search" id="ntNote" placeholder="Contoh: Tentatif selepas raya">
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.82rem;font-weight:700">
+      <input type="checkbox" id="ntCopyFam" checked> Salin senarai keluarga, AJK &amp; bank dari trip semasa
+    </label>
+    <div class="bank-actions" style="justify-content:flex-end;margin-top:14px">
+      <button class="mini-btn acc" id="ntSaveBtn">Cipta Trip</button>
+      <button class="mini-btn" id="ntCancelBtn">Batal</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="qrModal">
+  <div class="modal-box">
+    <h3>QR Code Akaun Tabung</h3>
+    <img id="qrZoomImg" class="modal-qr-img" src="" alt="QR Akaun">
+    <div class="bank-actions" style="justify-content:flex-end">
+      <button class="mini-btn acc" id="qrReplaceBtn">🔄 Tukar Gambar</button>
+      <button class="mini-btn warn" id="qrDelBtn">🗑 Padam</button>
+      <button class="mini-btn" id="qrCloseBtn">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="backupModal">
+  <div class="modal-box">
+    <h3>Backup &amp; Restore Data</h3>
+    <p class="note" style="margin-top:0">Eksport semua trip (termasuk gambar header, tetapan posisi/zum, tarikh, QR &amp; maklumat bank) ke fail JSON atau import semula.</p>
+    <div class="bank-actions">
+      <button class="mini-btn acc" id="exportBtn">⬇ Muat Turun JSON</button>
+      <label class="mini-btn" style="display:inline-block">⬆ Import JSON<input type="file" id="importInput" accept=".json,application/json" hidden></label>
+      <button class="mini-btn warn" id="delTripBtn">🗑 Padam Trip Ini</button>
+      <button class="mini-btn warn" id="resetAllBtn">Reset Asal</button>
+      <button class="mini-btn" id="closeBackupBtn">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="bannerFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="qrFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const RM = n => 'RM' + Number(n||0).toLocaleString('en-MY');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+let toastTimer;
+function showToast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+
+/* Tema */
+const themeBtn = $('#themeBtn');
+const savedTheme = store.get('nm_theme', null);
+if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+function syncThemeIcon(){
+  themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+}
+syncThemeIcon();
+themeBtn.onclick = () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  store.set('nm_theme', next);
+  syncThemeIcon();
+};
+
+/* Data Asal */
+const DEF_BANK = { label:"Akaun Tabung Rasmi", bank:"Maybank (Buat Tabung)", acc:"", holder:"" };
+const DEF_AJK_LEAD = [
+  ["Penasihat","Kamal","#ffc23c"],
+  ["Pengerusi","Anuar","#2ec4b6"],
+  ["Setiausaha","Epul","#ff7a5c"],
+  ["Bendahari","Kembar Adik","#a3e635"]
+];
+const DEF_AJK_EXEC = [
+  ["Penasihat Makanan","Kak Yana","#ff7a5c"],
+  ["Ketua Makanan","Kembar Kakak","#2ec4b6"],
+  ["Ketua Aktiviti","Azrul","#ffc23c"],
+  ["Ketua Lokasi","Irfan","#c084fc"],
+  ["Ketua T-shirt","Izwan","#38bdf8"]
+];
+const DEF_FAM = [
+  {n:"Kamal / Yana", car:"X90 · VNT4413", seat:7, pax:8, d:6, k6:2, k1:0, s:1000, m:"Kamal, Yana, Dina 18, Izzat 16, Iemany 14, Izzul 12, Illyaz 10, Iffat 8"},
+  {n:"Erol / Wani", car:"Xpander · VMK860", seat:7, pax:7, d:5, k6:2, k1:0, s:1600, m:"Erol, Wani, Razman 16, Zara 14, Aryan 11, Alya 9, Naura 8"},
+  {n:"Anuar / Lily", car:"Exora · WWL5371", seat:5, pax:8, d:5, k6:2, k1:1, s:800, m:"Anuar, Lily, Ariff 20, Ashraff 19, Dania 15, Arshad 8, Alisha 6, Aireen 2"},
+  {n:"Lan / Nisa", car:"Hilux · VNR6604", seat:5, pax:6, d:2, k6:2, k1:2, s:1600, m:"Lan, Nisa, Khalish 9, Khaira 7, Aqeel 2"},
+  {n:"Min / Saiful", car:"Myvi · WXF4739", seat:5, pax:4, d:2, k6:2, k1:0, s:800, m:"Min, Saiful, Adiyat 7, Elhan 6"},
+  {n:"Linda / Irfan", car:"X70 · ALY257", seat:5, pax:5, d:2, k6:1, k1:2, s:800, m:"Linda, Irfan, Ecah 7, Hadeera 4, Nadeera 4"},
+  {n:"Jaja / Azrul", car:"Myvi · BQH5675", seat:5, pax:4, d:2, k6:0, k1:2, s:800, m:"Jaja, Azrul, Ayden 1"},
+  {n:"Kembar Kakak", car:"", seat:0, pax:1, d:1, k6:0, k1:0, s:500, m:"Kembar Kakak"},
+  {n:"Kembar Adik", car:"", seat:0, pax:1, d:1, k6:0, k1:0, s:500, m:"Kembar Adik"},
+  {n:"Izwan / Cery", car:"VW · WC3335V", seat:2, pax:2, d:2, k6:0, k1:0, s:800, m:"Izwan, Cery"}
+];
+const DEF_EXP = [
+  ["Penginapan homestay / villa", 3400, "10 bilik · deposit RM500 sehari sebelum check-in"],
+  ["Katering & bufet", 3000, "80% katering (sarapan & malam) · 20% masak"],
+  ["T-shirt rasmi (43 helai)", 675, "Tunggu tarikh confirm, 2 bulan sebelum pergi"],
+  ["Masak sendiri & dapur", 500, "Bahan basah & barang dapur"],
+  ["Prep aktiviti & hadiah", 150, "Sukaneka & hadiah"],
+  ["Tabung kontingensi", 1475, "Dana kecemasan / luar jangka"]
+];
+const DEF_HOMES = [
+  {n:"HR Homestay Melaka", s:"Melaka", b:"10 bilik · 10 bilik air", h:3400, t:"Pilihan AJK · tepat bajet homestay", u:"https://hrhomestay.com/v3/mega-villa.php"},
+  {n:"Memories Homestay", s:"Melaka", b:"10 bilik", h:3140, t:"Termasuk cleaning fee RM200", u:"https://memorieshomestay.com/#houses"},
+  {n:"Abdul Muizz Villa", s:"Melaka", b:"10 bilik · 2 villa", h:3200, t:"Ekonomi & jimat", u:""},
+  {n:"D' Leemaz Lumut", s:"Perak", b:"12 bilik · 3 banglo", h:2040, t:"Paling jimat, bilik lebih", u:""},
+  {n:"The Boss House", s:"Melaka", b:"10 bilik · kolam renang", h:3720, t:"Fasiliti paling lengkap", u:""},
+  {n:"Tuah Astana Resort", s:"Perak", b:"11 katil queen", h:4000, t:"Resort, luar Melaka", u:""},
+  {n:"Twin Stay Baby Shark", s:"Melaka", b:"8 bilik + 2 kabin", h:null, t:"Ada kolam slide", u:"https://twinstaybabysharkgiantslidepoolmelaka.webhomestay.com/"},
+  {n:"The Skillion at Umbai", s:"Melaka", b:"10 bilik", h:null, t:"Lokasi terbaik (mesyuarat 18/11)", u:""}
+];
+const DEF_ACT = [
+  {d:"Hari 1 · Jumaat", s:[
+    ["3 – 6 ptg", "Check-in 3:00 ptg · kemas barang · budak mandi kolam · beli barang dapur (Irfan)"],
+    ["6 ptg – 12 mlm", "Tahlil Maghrib 7:00 · pasang karaoke · makan malam: nasi putih, sambal ikan bilis kacang, sup ayam + daging"]
+  ]},
+  {d:"Hari 2 · Sabtu", s:[
+    ["6 pagi – 12 tgh", "Nasi goreng + teh O · mandi kolam · gulai ayam + kentang · sambal belacan · telur dadar"],
+    ["12 tgh – 6 ptg", "Pakai baju family day · sukan 2 ptg (4 games) · ambil gambar · lepak pantai · cekodok bawang & pisang"],
+    ["6 ptg – 12 mlm", "BBQ: ayam, ikan, udang, kambing, hotdog · air sarsi"]
+  ]},
+  {d:"Hari 3 · Ahad", s:[
+    ["Check-out", "Check-out 12:00 tengah hari · kemas barang & bersihkan kawasan"]
+  ]}
+];
+const DEF_KEP = [
+  "Family Day dibuat 2027 selepas raya",
+  "Tarikh pilihan: Mei 11–13, Jun 2–4 atau Julai 2027",
+  "Kutipan RM800 setiap keluarga, tambahan jika perlu",
+  "Makanan: 80% katering luar, 20% masak sendiri",
+  "Lokasi terbaik: The Skillion at Umbai Melaka",
+  "Deposit RM500 dibayar sehari sebelum check-in",
+  "Kutipan bulanan disyorkan RM100 setiap keluarga, bermula 10 bulan sebelum",
+  "Bulan 12: confirm dan book tempat"
+];
+const DEF_CHK = "Berus gigi|Ubat gigi|Ubat nyamuk|Spray nyamuk|Bantal|Selimut|Toto|Powerbank|Mesin urut|Extension kabel|Sabun mandi|Sikat|Kipas mudah alih|USB kabel|Tisu|Plastik sampah|Barang make-up|Baju mandi|Google mata budak mandi|Pelampung budak|Syampu rambut|Lampu suluh|Speaker|Harddisk karaoke|Wayar karaoke audio|Modem wifi dengan simkad|Ubat-ubatan|Pinggan plastik|Sejadah|Wifi|Tempat bakar ikan|Penyepit BBQ|Bola tampar|Bola takraw|Catur|Kerusi lipat|Sunscreen|Ubat alergi|Ubat gout|Panadol|Mesin urut tangan|Mesin urut pistol|Box ais|Pam tayar|Kanvas|Tuala mandi|Blower|Spotlight|Tikar|Pakaian tema|Extension wire|Kuali, senduk, periuk nasi|Pinggan, cawan, jug, sudu|Portable gas".split("|");
+
+/* === PENGURUSAN MULTI-TRIP === */
+function createDefaultTrip(){
+  return {
+    id: 'trip_2027',
+    title: 'Nik Mat Family Reunion 2027',
+    startDate: '2027-06-02',
+    endDate: '2027-06-04',
+    dateNote: 'Tarikh pilihan: Jun 2–4, 2027 (masih tentatif)',
+    bannerImg: '',
+    bannerZoom: 100,
+    bannerPosX: 50,
+    bannerPosY: 50,
+    bannerDim: 48,
+    bank: store.get('nm_bank', null) || {...DEF_BANK},
+    bankQR: store.get('nm_bank_qr', ''),
+    ajkLead: store.get('nm_ajk_lead', null) || JSON.parse(JSON.stringify(DEF_AJK_LEAD)),
+    ajkExec: store.get('nm_ajk_exec', null) || JSON.parse(JSON.stringify(DEF_AJK_EXEC)),
+    fam: store.get('nm_fam', null) || DEF_FAM.map(x=>({...x})),
+    amt: store.get('nm_amt', {}),
+    exp: store.get('nm_exp', null) || DEF_EXP.map(x=>[...x]),
+    homes: store.get('nm_homes', null) || DEF_HOMES.map(x=>({...x})),
+    act: store.get('nm_act', null) || JSON.parse(JSON.stringify(DEF_ACT)),
+    kep: store.get('nm_kep', null) || [...DEF_KEP],
+    chkList: store.get('nm_chk_list', null) || [...DEF_CHK],
+    chkDone: store.get('nm_chk', [])
+  };
+}
+
+let trips = store.get('nm_trips', null);
+if (!trips || !trips.length) {
+  trips = [createDefaultTrip()];
+  store.set('nm_trips', trips);
+}
+let activeId = store.get('nm_active_trip', trips[0].id);
+if (!trips.find(t => t.id === activeId)) activeId = trips[0].id;
+
+function cur(){ return trips.find(t => t.id === activeId) || trips[0]; }
+function saveTrips(){
+  store.set('nm_trips', trips);
+  store.set('nm_active_trip', activeId);
+  fbPush();
+}
+
+function durationLabel(s, e){
+  if (!s || !e) return '3H2M';
+  const d1 = new Date(s+'T00:00:00+08:00');
+  const d2 = new Date(e+'T00:00:00+08:00');
+  const diff = Math.round((d2 - d1) / 86400000);
+  if (isNaN(diff) || diff < 0) return '1H0M';
+  return `${diff+1}H${diff}M`;
+}
+function fmtDate(s){
+  if (!s) return '-';
+  const d = new Date(s+'T00:00:00+08:00');
+  return d.toLocaleDateString('ms-MY', {day:'numeric', month:'short', year:'numeric'});
+}
+function daysUntil(s){
+  if (!s) return 0;
+  const t = new Date(s+'T15:00:00+08:00');
+  return Math.max(0, Math.ceil((t - Date.now()) / 86400000));
+}
+
+function applyBanner(){
+  const hdr = $('#appHeader');
+  const T = cur();
+  const img = T.bannerImg || '';
+  const z = T.bannerZoom ?? 100;
+  const px = T.bannerPosX ?? 50;
+  const py = T.bannerPosY ?? 50;
+  const dim = (T.bannerDim ?? 48) / 100;
+  if (img) {
+    hdr.style.backgroundImage = `url("${img}")`;
+    hdr.style.backgroundSize = z === 100 ? 'cover' : `${z}%`;
+    hdr.style.backgroundPosition = `${px}% ${py}%`;
+    hdr.style.setProperty('--hdr-dim', dim);
+    hdr.classList.add('has-img');
+  } else {
+    hdr.style.backgroundImage = '';
+    hdr.style.backgroundSize = '';
+    hdr.style.backgroundPosition = '';
+    hdr.classList.remove('has-img');
+  }
+}
+
+function renderTripBar(){
+  const sel = $('#tripSelect');
+  sel.innerHTML = trips.map(t => `<option value="${t.id}" ${t.id===activeId?'selected':''}>${t.title}</option>`).join('');
+  const T = cur();
+  const dur = durationLabel(T.startDate, T.endDate);
+  const totalPax = T.fam.reduce((s,f)=>s+(+f.pax||0),0);
+  const target = T.fam.reduce((s,f)=>s+(+f.s||0),0);
+  $('#hdrBadge').textContent = `📅 ${dur} · ${T.fam.length} Keluarga`;
+  $('#hdrTitle').textContent = T.title;
+  $('#hdrSub').textContent = `Sasaran ${RM(target)} · ${totalPax} Peserta`;
+  applyBanner();
+}
+$('#tripSelect').onchange = e => {
+  activeId = e.target.value;
+  editBankMode = false; editAjkMode = false; editDateMode = false; nmEdit = null;
+  saveTrips(); renderAll(); showToast('Trip ditukar');
+};
+
+/* Gambar Header / Banner + Custom Adjust */
+function compressImage(file, maxW, quality, cb){
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      cb(c.toDataURL('image/jpeg', quality));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function syncBannerPreview(){
+  const T = cur();
+  const img = T.bannerImg || '';
+  const z = T.bannerZoom ?? 100;
+  const px = T.bannerPosX ?? 50;
+  const py = T.bannerPosY ?? 50;
+  const dim = T.bannerDim ?? 48;
+
+  $('#valZoom').textContent = z + '%';
+  $('#valPosX').textContent = px + '%';
+  $('#valPosY').textContent = py + '%';
+  $('#valDim').textContent = dim + '%';
+  $('#rngZoom').value = z;
+  $('#rngPosX').value = px;
+  $('#rngPosY').value = py;
+  $('#rngDim').value = dim;
+
+  const pv = $('#bannerPreviewWrap');
+  if (img) {
+    pv.innerHTML = `<div class="banner-preview-box" style="background-image:url('${img}');background-size:${z===100?'cover':z+'%'};background-position:${px}% ${py}%">
+      <div class="pv-dim" style="background:rgba(20,15,13,${dim/100})"></div>
+      <div class="pv-txt">${T.title}</div>
+    </div>`;
+    $('#bannerControls').style.display = 'block';
+    $('#bannerDelBtn').style.display = 'inline-block';
+  } else {
+    pv.innerHTML = `<div style="height:100px;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;font-size:.82rem;font-weight:700;color:var(--mut);margin-bottom:10px">Belum ada gambar header</div>`;
+    $('#bannerControls').style.display = 'none';
+    $('#bannerDelBtn').style.display = 'none';
+  }
+  applyBanner();
+}
+
+function openBannerModal(){
+  syncBannerPreview();
+  $('#bannerModal').classList.add('on');
+}
+$('#bannerBtn').onclick = openBannerModal;
+$('#bannerCloseBtn').onclick = () => {
+  saveTrips();
+  $('#bannerModal').classList.remove('on');
+  showToast('Tetapan header disimpan');
+};
+$('#bannerUploadBtn').onclick = () => $('#bannerFileInput').click();
+$('#bannerFileInput').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  compressImage(f, 1200, 0.82, dataUrl => {
+    const T = cur();
+    T.bannerImg = dataUrl;
+    T.bannerZoom = 100; T.bannerPosX = 50; T.bannerPosY = 50; T.bannerDim = 48;
+    saveTrips();
+    syncBannerPreview();
+    showToast('Gambar dimuat naik. Laraskan slider jika perlu.');
+  });
+  e.target.value = '';
+};
+
+['rngZoom','rngPosX','rngPosY','rngDim'].forEach(id => {
+  $('#'+id).oninput = e => {
+    const T = cur(), v = +e.target.value;
+    if (id==='rngZoom') T.bannerZoom = v;
+    if (id==='rngPosX') T.bannerPosX = v;
+    if (id==='rngPosY') T.bannerPosY = v;
+    if (id==='rngDim') T.bannerDim = v;
+    syncBannerPreview();
+  };
+});
+$('#bannerResetPosBtn').onclick = () => {
+  const T = cur();
+  T.bannerZoom = 100; T.bannerPosX = 50; T.bannerPosY = 50; T.bannerDim = 48;
+  saveTrips(); syncBannerPreview();
+};
+let bannerDelConfirm = false;
+$('#bannerDelBtn').onclick = e => {
+  if (!bannerDelConfirm) {
+    bannerDelConfirm = true; e.target.textContent = 'Sahkan Padam?';
+    setTimeout(()=>{bannerDelConfirm=false; e.target.textContent='🗑 Padam';},2500);
+  } else {
+    cur().bannerImg = '';
+    saveTrips();
+    syncBannerPreview();
+    showToast('Gambar header dipadam');
+  }
+};
+
+/* Modal Trip Baru */
+$('#newTripBtn').onclick = () => {
+  const y = new Date().getFullYear() + 2;
+  $('#ntTitle').value = '';
+  $('#ntStart').value = `${y}-06-02`;
+  $('#ntEnd').value = `${y}-06-04`;
+  $('#ntNote').value = '';
+  $('#newTripModal').classList.add('on');
+};
+$('#ntCancelBtn').onclick = () => $('#newTripModal').classList.remove('on');
+$('#ntSaveBtn').onclick = () => {
+  const title = $('#ntTitle').value.trim() || 'Trip Keluarga Baru';
+  const startDate = $('#ntStart').value || '2028-06-02';
+  const endDate = $('#ntEnd').value || startDate;
+  const dateNote = $('#ntNote').value.trim() || `Tarikh: ${fmtDate(startDate)} – ${fmtDate(endDate)}`;
+  const copy = $('#ntCopyFam').checked;
+  const src = cur();
+  const nt = {
+    id: 'trip_' + Date.now(),
+    title, startDate, endDate, dateNote,
+    bannerImg: '', bannerZoom: 100, bannerPosX: 50, bannerPosY: 50, bannerDim: 48,
+    bank: copy ? {...src.bank} : {...DEF_BANK},
+    bankQR: copy ? src.bankQR : '',
+    ajkLead: copy ? JSON.parse(JSON.stringify(src.ajkLead)) : JSON.parse(JSON.stringify(DEF_AJK_LEAD)),
+    ajkExec: copy ? JSON.parse(JSON.stringify(src.ajkExec)) : JSON.parse(JSON.stringify(DEF_AJK_EXEC)),
+    fam: copy ? src.fam.map(x=>({...x})) : [{n:"Keluarga 1",car:"",seat:5,pax:4,d:2,k6:2,k1:0,s:800,m:""}],
+    amt: {},
+    exp: copy ? src.exp.map(x=>[...x]) : [["Penginapan",0,""],["Makanan",0,""]],
+    homes: [],
+    act: [{d:"Hari 1", s:[["Check-in","Check-in & aktiviti bebas"]]}],
+    kep: ["Tarikh & lokasi masih boleh dikemas kini"],
+    chkList: [...DEF_CHK],
+    chkDone: []
+  };
+  trips.push(nt);
+  activeId = nt.id;
+  saveTrips();
+  $('#newTripModal').classList.remove('on');
+  renderAll();
+  showToast('Trip baru dicipta!');
+};
+
+let editDateMode = false;
+let editBankMode = false;
+let editAjkMode = false;
+
+$('#qrFileInput').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  compressImage(f, 800, 0.85, dataUrl => {
+    cur().bankQR = dataUrl; saveTrips(); renderUtama();
+    if ($('#qrModal').classList.contains('on')) $('#qrZoomImg').src = dataUrl;
+    showToast('QR berjaya dimuat naik');
+  });
+  e.target.value = '';
+};
+$('#qrReplaceBtn').onclick = () => $('#qrFileInput').click();
+$('#qrCloseBtn').onclick = () => $('#qrModal').classList.remove('on');
+let qrDelConfirm = false;
+$('#qrDelBtn').onclick = e => {
+  if (!qrDelConfirm) { qrDelConfirm=true; e.target.textContent='Sahkan Padam?'; setTimeout(()=>{qrDelConfirm=false;e.target.textContent='🗑 Padam';},2500); }
+  else { cur().bankQR=''; saveTrips(); $('#qrModal').classList.remove('on'); renderUtama(); showToast('QR dipadam'); }
+};
+
+function renderUtama(){
+  const T = cur();
+  const fam = T.fam, amt = T.amt, bank = T.bank, qr = T.bankQR;
+  const target = fam.reduce((s,f)=>s+(+f.s||0),0) || 1;
+  const collected = fam.reduce((s,f,i)=>s+(+amt[i]||0),0);
+  const totalPax = fam.reduce((s,f)=>s+(+f.pax||0),0);
+  const pct = Math.min(100, Math.round(collected / target * 100));
+  const dur = durationLabel(T.startDate, T.endDate);
+
+  $('#utama').innerHTML = `
+    <div class="card">
+      <h2>Hitung Detik <button class="mini-btn" id="toggleDateBtn">${editDateMode?'Batal':'✏️ Tukar Tarikh'}</button></h2>
+      ${editDateMode ? `
+        <div class="date-edit-box">
+          <small style="font-weight:800">Tajuk Trip</small>
+          <input class="search" id="dTitle" value="${T.title}">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div><small style="font-weight:800">Tarikh Mula</small><input class="search" id="dStart" type="date" value="${T.startDate||''}"></div>
+            <div><small style="font-weight:800">Tarikh Tamat</small><input class="search" id="dEnd" type="date" value="${T.endDate||''}"></div>
+          </div>
+          <small style="font-weight:800">Nota Tarikh</small>
+          <input class="search" id="dNote" value="${T.dateNote||''}" placeholder="cth: Tentatif Jun 2027">
+          <button class="reset" id="saveDateBtn" style="background:var(--acc);width:100%;margin-top:6px">Simpan Tarikh &amp; Tajuk</button>
+        </div>
+      ` : `
+        <div class="count">
+          <div><strong>${daysUntil(T.startDate)}</strong><small>Hari lagi</small></div>
+          <div><strong>${dur}</strong><small>Tempoh</small></div>
+          <div><strong>${totalPax}</strong><small>Peserta</small></div>
+        </div>
+        <div class="date-ticket">
+          <div class="date-ico">📅</div>
+          <div class="date-info">
+            <div class="d-row">
+              <b>${fmtDate(T.startDate)} – ${fmtDate(T.endDate)}</b>
+              <span class="date-pill">${(T.dateNote||'').toLowerCase().includes('tentatif') ? 'Tentatif' : 'Pilihan'}</span>
+            </div>
+            <small>${T.dateNote || 'Tarikh perancangan semasa trip keluarga'}</small>
+          </div>
+        </div>
+      `}
+    </div>
+
+    <div class="grid">
+      <div class="stat yel"><b>${RM(target === 1 && fam.length===0 ? 0 : target)}</b><span>Sasaran bajet</span></div>
+      <div class="stat mint"><b>${RM(collected)}</b><span>Sudah dikutip</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Kutipan Keseluruhan <span>${pct}%</span></h2>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="prog"><span>${RM(collected)}</span><span>${RM(Math.max(0, target - collected))} lagi</span></div>
+    </div>
+
+    <div class="card">
+      <h2>AJK Reunion <button class="mini-btn" id="toggleEditAjk">${editAjkMode?'Tutup':'✏️ Edit AJK'}</button></h2>
+      ${editAjkMode ? `
+        <div style="margin-bottom:10px">
+          <small style="font-weight:800">Kepimpinan Utama</small>
+          ${T.ajkLead.map(([r,n],i)=>`<div style="display:flex;gap:6px;margin-top:4px"><input class="search" data-lr="${i}" value="${r}"><input class="search" data-ln="${i}" value="${n}"></div>`).join('')}
+          <small style="font-weight:800;display:block;margin-top:10px">Jawatankuasa Pelaksana</small>
+          ${T.ajkExec.map(([r,n],i)=>`<div style="display:flex;gap:6px;margin-top:4px"><input class="search" data-er="${i}" value="${r}"><input class="search" data-en="${i}" value="${n}"></div>`).join('')}
+          <button class="reset" id="saveAjkBtn" style="background:var(--acc);width:100%">Simpan Perubahan AJK</button>
+        </div>
+      ` : `
+        <div class="ajk-hero">
+          <span class="ajk-hero-label">★ Kepimpinan Utama</span>
+          <div class="ajk-lead-grid">
+            ${T.ajkLead.map(([r,n,c])=>`
+              <div class="ajk-lead-card">
+                <div class="ajk-avatar" style="background:${c};color:#1a1410">${(n||'?').charAt(0)}</div>
+                <div style="min-width:0"><small>${r}</small><b>${n}</b></div>
+              </div>`).join("")}
+          </div>
+        </div>
+        <div class="ajk-sub-title">Jawatankuasa Pelaksana</div>
+        <div class="ajk-grid">
+          ${T.ajkExec.map(([r,n,c])=>`
+            <div class="ajk-member" style="--stripe:${c}">
+              <div class="ajk-mini-av">${(n||'?').charAt(0)}</div>
+              <div style="min-width:0"><small>${r}</small><b>${n}</b></div>
+            </div>`).join("")}
+        </div>
+      `}
+
+      <div class="ajk-bank">
+        ${editBankMode ? `
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <small style="font-weight:800">EDIT AKAUN BANK</small>
+            <input class="search" id="bLabel" value="${bank.label||''}" placeholder="Label / Tajuk">
+            <input class="search" id="bBank" value="${bank.bank||''}" placeholder="Nama Bank (cth: Maybank)">
+            <input class="search" id="bAcc" value="${bank.acc||''}" placeholder="No. Akaun">
+            <input class="search" id="bHolder" value="${bank.holder||''}" placeholder="Nama Pemegang Akaun">
+            <div class="bank-actions" style="margin-top:6px">
+              <button class="mini-btn dark" id="saveBankBtn">Simpan Bank</button>
+              <button class="mini-btn" id="cancelBankBtn">Batal</button>
+            </div>
+          </div>
+        ` : `
+          <div class="bank-top">
+            <div class="bank-info">
+              <small>${bank.label||'Akaun Tabung Rasmi'}</small>
+              <b>${bank.bank||'Maybank (Buat Tabung)'}</b>
+              ${bank.acc ? `<div class="bank-acc-row"><span class="bank-acc-num">${bank.acc}</span><button class="mini-btn dark" id="copyAccBtn">📋 Salin</button></div>` : ''}
+              ${bank.holder ? `<div class="bank-holder">${bank.holder}</div>` : ''}
+            </div>
+            <button class="mini-btn" id="editBankBtn">✏️ Edit Bank</button>
+          </div>
+        `}
+        <div class="bank-qr-box">
+          ${qr ? `<img src="${qr}" class="qr-thumb" id="openQrZoom" alt="QR Bank">` : `<div class="qr-empty" id="uploadQrTrigger">📷<br>Upload<br>QR</div>`}
+          <div class="bank-actions">
+            <button class="mini-btn dark" id="uploadQrBtn">${qr ? '🔄 Tukar QR' : '⬆ Upload QR (JPG/PNG)'}</button>
+            ${qr ? `<button class="mini-btn" id="viewQrBtn">🔍 Besar</button>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lokasi &amp; Keputusan</h2>
+      <div class="row"><div class="t"><small>Lokasi</small><br><b>${locTxt()}</b></div><button class="mini-btn" data-edit-loc="1">Edit</button></div>
+      ${kepN().map((k,i)=>`<div class="row"><div class="t"><b style="font-weight:600">${k.t}</b><br><small>${k.ok?'Dah setuju':'Belum putus'}</small></div><div style="display:flex;gap:4px;flex:0 0 auto"><button class="mini-btn" data-tog-kep="${i}">Tukar status</button><button class="mini-btn" data-edit-kep="${i}">Edit</button></div></div>`).join("")}
+      <button class="mini-btn acc" data-add-kep="1" style="width:100%;margin-top:10px">+ Tambah keputusan</button>
+    </div>`;
+
+  $('#toggleDateBtn').onclick = () => { editDateMode = !editDateMode; renderUtama(); };
+  if ($('#saveDateBtn')) {
+    $('#saveDateBtn').onclick = () => {
+      T.title = $('#dTitle').value.trim() || T.title;
+      T.startDate = $('#dStart').value || T.startDate;
+      T.endDate = $('#dEnd').value || T.startDate;
+      T.dateNote = $('#dNote').value.trim() || `${fmtDate(T.startDate)} – ${fmtDate(T.endDate)}`;
+      editDateMode = false; saveTrips(); renderTripBar(); renderUtama();
+      showToast('Tarikh dikemas kini');
+    };
+  }
+  $('#toggleEditAjk').onclick = () => { editAjkMode = !editAjkMode; renderUtama(); };
+  if ($('#saveAjkBtn')) {
+    $('#saveAjkBtn').onclick = () => {
+      T.ajkLead = T.ajkLead.map(([r,n,c],i)=>[$('#utama').querySelector(`[data-lr="${i}"]`).value, $('#utama').querySelector(`[data-ln="${i}"]`).value, c]);
+      T.ajkExec = T.ajkExec.map(([r,n,c],i)=>[$('#utama').querySelector(`[data-er="${i}"]`).value, $('#utama').querySelector(`[data-en="${i}"]`).value, c]);
+      saveTrips(); editAjkMode = false; renderUtama(); showToast('AJK disimpan');
+    };
+  }
+  if ($('#editBankBtn')) $('#editBankBtn').onclick = () => { editBankMode = true; renderUtama(); };
+  if ($('#cancelBankBtn')) $('#cancelBankBtn').onclick = () => { editBankMode = false; renderUtama(); };
+  if ($('#saveBankBtn')) {
+    $('#saveBankBtn').onclick = () => {
+      T.bank = {
+        label: $('#bLabel').value.trim() || 'Akaun Tabung Rasmi',
+        bank: $('#bBank').value.trim() || 'Maybank',
+        acc: $('#bAcc').value.trim(),
+        holder: $('#bHolder').value.trim()
+      };
+      saveTrips(); editBankMode = false; renderUtama(); showToast('Maklumat bank disimpan');
+    };
+  }
+  if ($('#copyAccBtn')) {
+    $('#copyAccBtn').onclick = () => {
+      navigator.clipboard?.writeText(bank.acc).then(()=>showToast('No. akaun disalin!')).catch(()=>showToast('Salin manual: '+bank.acc));
+    };
+  }
+  if ($('#uploadQrBtn')) $('#uploadQrBtn').onclick = () => $('#qrFileInput').click();
+  if ($('#uploadQrTrigger')) $('#uploadQrTrigger').onclick = () => $('#qrFileInput').click();
+  const openZoom = () => { $('#qrZoomImg').src = qr; $('#qrModal').classList.add('on'); };
+  if ($('#openQrZoom')) $('#openQrZoom').onclick = openZoom;
+  if ($('#viewQrBtn')) $('#viewQrBtn').onclick = openZoom;
+}
+
+function renderBajet(){
+  const T = cur(), fam = T.fam, amt = T.amt, exp = T.exp;
+  const target = fam.reduce((s,f)=>s+(+f.s||0),0) || 1;
+  const col = fam.reduce((s,f,i)=>s+(+amt[i]||0),0);
+  const spent = exp.reduce((x,e)=>x+(+e[1]||0),0);
+  const pct = Math.min(100, Math.round(col/target*100));
+  const lunas = fam.filter((f,i)=>(+amt[i]||0)>=f.s).length;
+
+  $('#bajet').innerHTML=`
+  <div class="card"><h2>Ringkasan Kutipan</h2>
+    <div class="grid">
+      <div class="stat mint"><b>${RM(col)}</b><span>Sudah dikutip</span></div>
+      <div class="stat yel"><b>${RM(Math.max(0,target-col))}</b><span>Baki sasaran</span></div>
+      <div class="stat"><b>${lunas} / ${fam.length}</b><span>Keluarga lunas</span></div>
+      <div class="stat"><b>${RM(spent)}</b><span>Jumlah belanja</span></div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="prog"><span>${pct}% daripada ${RM(target)}</span><span>Baki ${RM(target-spent)}</span></div>
+  </div>
+  <div class="card"><h2>Agihan Perbelanjaan</h2>
+    ${exp.map(([n,x,t],i)=>`<div class="row"><div class="t"><b>${n}</b><small>${t||''}</small>
+      <div class="bar" style="height:8px;margin:6px 0 0"><i style="width:${spent?Math.round(x/spent*100):0}%"></i></div></div>
+      <div class="amt">${RM(x)}</div><button class="mini-btn" data-edit-exp="${i}">Edit</button></div>`).join("")}
+    <div style="display:grid;grid-template-columns:1fr 90px auto;gap:6px;margin-top:10px">
+      <input class="search" id="eName" placeholder="Item belanja..." style="margin:0">
+      <input class="search" id="eVal" type="number" placeholder="RM" style="margin:0">
+      <button class="mini-btn acc" id="addExpBtn">+</button>
+    </div>
+  </div>
+  <div class="card"><h2>Keluarga &amp; Bayaran</h2>
+    <p class="note" style="margin-top:0">Tekan nama keluarga untuk kemas kini jumlah bayaran.</p>
+    ${fam.map((f,i)=>{const p=+amt[i]||0;const bal=Math.max(0,f.s-p);
+      const st=p>=f.s?'<span class="tag ok">Lunas</span>':p>0?'<span class="tag">Separuh</span>':'<span class="tag warn">Belum bayar</span>';
+      return `<details style="border-bottom:2px dotted var(--line);padding:10px 0">
+        <summary style="cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none">
+          <div><b>${f.n}</b><br><small style="color:var(--mut)">${f.pax} pax · </small>${st}</div>
+          <div class="amt" style="text-align:right">${RM(p)}<br><small style="color:var(--mut)">/ ${RM(f.s)}</small><br><button class="mini-btn" data-edit-fam="${i}" style="margin-top:4px">Edit</button></div>
+        </summary>
+        <p class="note"><b>Ahli:</b> ${f.m||'-'}</p>
+        <p class="note">${f.car?`Kereta: ${f.car} (${f.seat} seat)`:'Tiada rekod kereta'}</p>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">
+          <label style="font-size:.82rem;font-weight:700">Dah bayar RM</label>
+          <input class="search" type="number" min="0" data-amt="${i}" value="${p||''}" style="margin:0;max-width:130px">
+          <small style="color:var(--mut)">Baki ${RM(bal)}</small>
+        </div>
+      </details>`;}).join("")}
+  </div>`;
+
+  $('#addExpBtn').onclick = () => {
+    const n = $('#eName').value.trim(), v = +$('#eVal').value || 0;
+    if (!n) return;
+    T.exp.push([n, v, '']); saveTrips(); renderBajet(); renderUtama();
+  };
+  document.querySelectorAll('[data-del-exp]').forEach(b=>b.onclick=()=>{
+    T.exp.splice(+b.dataset.delExp,1); saveTrips(); renderBajet(); renderUtama();
+  });
+  $('#bajet').onchange = e => {
+    if (e.target.dataset.amt !== undefined) {
+      T.amt[e.target.dataset.amt] = +e.target.value || 0;
+      saveTrips(); renderBajet(); renderUtama(); showToast('Bayaran disimpan');
+    }
+  };
+}
+
+let nmEdit=null;
+function editor(h,i){return `<div class="row" style="flex-direction:column;align-items:stretch">
+  <input class="search" id="e0" value="${h.n||''}" placeholder="Nama tempat">
+  <input class="search" id="e1" value="${h.s||''}" placeholder="Negeri">
+  <input class="search" id="e2" value="${h.b||''}" placeholder="Bilik / kemudahan">
+  <input class="search" id="e3" value="${h.h??''}" placeholder="Harga (RM)" inputmode="numeric">
+  <input class="search" id="e4" value="${h.t||''}" placeholder="Nota">
+  <input class="search" id="e5" value="${h.u||''}" placeholder="Pautan (https://...)">
+  <div class="bank-actions" style="margin-top:8px">
+    <button class="mini-btn acc" data-save="${i}">Simpan</button>
+    <button class="mini-btn" data-cancel="1">Batal</button>
+    ${i!=='new'?`<button class="mini-btn warn" data-del="${i}">Padam</button>`:''}
+  </div></div>`;}
+
+function renderTempat(){
+  const T = cur(), H = T.homes;
+  $('#tempat').innerHTML=`<div class="card"><h2>Pilihan Homestay / Villa</h2>
+    <p class="note" style="margin-top:0">Had homestay dalam bajet: RM3,400</p>
+    ${H.map((h,i)=>{
+      if(nmEdit===i) return editor(h,i);
+      const tag=h.h==null?`<span class="tag">Harga belum jelas</span>`:h.h<=3400?`<span class="tag ok">Dalam bajet</span>`:`<span class="tag warn">Atas bajet</span>`;
+      return `<div class="row"><div class="t"><b>${h.n}</b><small>${h.s} · ${h.b}</small><br><small>${h.t||''}</small><br>${tag}
+        <div class="bank-actions" style="margin-top:6px">
+          ${h.u?`<a class="btn" href="${h.u}" target="_blank" rel="noopener" style="margin:0">Pautan ↗</a>`:''}
+          <button class="mini-btn" data-edit="${i}">Edit</button>
+        </div></div>
+        <div class="amt">${h.h==null?'Lihat':RM(h.h)}</div></div>`;
+    }).join('') || '<p class="note">Belum ada senarai tempat untuk trip ini.</p>'}
+    ${nmEdit==='new'?editor({},'new'):`<button class="reset" id="addHome" style="width:100%">+ Tambah tempat baru</button>`}
+  </div>`;
+  $('#tempat').onclick=e=>{
+    const t=e.target;
+    if(t.dataset.edit!==undefined){nmEdit=+t.dataset.edit;renderTempat();}
+    else if(t.id==='addHome'){nmEdit='new';renderTempat();}
+    else if(t.dataset.cancel!==undefined){nmEdit=null;renderTempat();}
+    else if(t.dataset.del!==undefined){T.homes.splice(+t.dataset.del,1);saveTrips();nmEdit=null;renderTempat();showToast('Tempat dipadam');}
+    else if(t.dataset.save!==undefined){
+      const i=t.dataset.save==='new'?'new':+t.dataset.save;
+      const v=k=>document.getElementById('e'+k).value.trim();
+      const item={n:v(0),s:v(1),b:v(2),h:parseInt(v(3).replace(/[^0-9]/g,''))||null,t:v(4),u:v(5)};
+      if(i==='new')T.homes.push(item);else T.homes[i]=item;
+      saveTrips();nmEdit=null;renderTempat();showToast('Tempat disimpan');
+    }
+  };
+}
+
+const pnum = x => parseInt(String(x).replace(/[^0-9]/g,''))||0;
+const gv = id => { const el=document.getElementById(id); return el ? el.value.trim() : ''; };
+const idx = v => v==='new' ? 'new' : +v;
+function kepN(){ const T=cur(); T.kep=(T.kep||[]).map(k=>typeof k==='string'?{t:k,ok:false}:k); return T.kep; }
+function locTxt(){ return cur().loc || 'Masih TBC. Cadangan utama: HR Homestay Melaka.'; }
+function gClose(){ const m=document.getElementById('gModal'); if(m) m.classList.remove('on'); }
+function gm(html){
+  let m=document.getElementById('gModal');
+  if(!m){
+    document.body.insertAdjacentHTML('beforeend','<div class="modal" id="gModal"><div class="modal-box" id="gBox"></div></div>');
+    m=document.getElementById('gModal');
+    m.addEventListener('click',e=>{
+      if(e.target===m){ gClose(); return; }
+      const b=e.target.closest('[data-g]'); if(b) gAct(b.dataset.g,b.dataset.i,b.dataset.j);
+    });
+  }
+  document.getElementById('gBox').innerHTML=html;
+  m.classList.add('on');
+}
+const q = s => String(s??'').replace(/"/g,'&quot;');
+function openLocPop(){
+  gm(`<h3>Lokasi</h3><label>Lokasi</label><input class="search" id="g0" value="${q(locTxt())}">
+  <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="loc">Simpan</button><button class="mini-btn" data-g="close">Batal</button></div>`);
+}
+function openKepPop(i){
+  const K=kepN(); const k=i==='new'?{t:'',ok:false}:K[i];
+  gm(`<h3>${i==='new'?'Tambah keputusan':'Edit keputusan'}</h3>
+  <label>Keputusan</label><input class="search" id="g0" value="${q(k.t)}">
+  <label>Status</label><select class="search" id="g1">
+    <option value="0" ${k.ok?'':'selected'}>Belum putus</option>
+    <option value="1" ${k.ok?'selected':''}>Dah setuju</option>
+  </select>
+  <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="kep" data-i="${i}">Simpan</button>${i!=='new'?`<button class="mini-btn warn" data-g="kepdel" data-i="${i}">Padam</button>`:''}<button class="mini-btn" data-g="close">Batal</button></div>`);
+}
+function openExpPop(i){
+  const e=cur().exp[i];
+  gm(`<h3>Edit belanja</h3>
+  <label>Item</label><input class="search" id="g0" value="${q(e[0])}">
+  <label>Jumlah (RM)</label><input class="search" id="g1" inputmode="numeric" value="${q(e[1])}">
+  <label>Nota</label><input class="search" id="g2" value="${q(e[2]||'')}">
+  <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="exp" data-i="${i}">Simpan</button><button class="mini-btn warn" data-g="expdel" data-i="${i}">Padam</button><button class="mini-btn" data-g="close">Batal</button></div>`);
+}
+function openFamPop(i){
+  const f=cur().fam[i];
+  gm(`<h3>Edit keluarga</h3>
+  <label>Nama keluarga</label><input class="search" id="g0" value="${q(f.n)}">
+  <label>Kereta</label><input class="search" id="g1" value="${q(f.car||'')}" placeholder="Model · no plat">
+  <label>Jumlah pax</label><input class="search" id="g2" inputmode="numeric" value="${q(f.pax)}">
+  <label>Kerusi kereta (kosongkan jika tiada)</label><input class="search" id="g3" inputmode="numeric" value="${q(f.seat??'')}">
+  <label>Sasaran bayaran (RM)</label><input class="search" id="g4" inputmode="numeric" value="${q(f.s)}">
+  <label>Ahli keluarga</label><textarea class="search" id="g5" rows="3">${f.m||''}</textarea>
+  <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="fam" data-i="${i}">Simpan</button><button class="mini-btn" data-g="close">Batal</button></div>`);
+}
+function openActPop(di,si){
+  const s=si==='new'?['','']:cur().act[di].s[si];
+  gm(`<h3>${si==='new'?'Tambah aktiviti':'Edit aktiviti'}</h3>
+  <label>Masa</label><input class="search" id="g0" value="${q(s[0])}" placeholder="cth: 6 ptg – 12 mlm">
+  <label>Aktiviti</label><textarea class="search" id="g1" rows="3">${s[1]}</textarea>
+  <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="act" data-i="${di}" data-j="${si}">Simpan</button>${si!=='new'?`<button class="mini-btn warn" data-g="actdel" data-i="${di}" data-j="${si}">Padam</button>`:''}<button class="mini-btn" data-g="close">Batal</button></div>`);
+}
+function gAct(a,i,j){
+  const T=cur(); const I=idx(i), J=idx(j);
+  if(a==='close'){ gClose(); return; }
+  if(a==='loc'){ T.loc = gv('g0') || locTxt(); }
+  else if(a==='kep'||a==='kepdel'){
+    const K=kepN();
+    if(a==='kepdel') K.splice(I,1);
+    else { const t=gv('g0'), ok=gv('g1')==='1'; if(t){ if(I==='new') K.push({t,ok}); else K[I]={t,ok}; } }
+  }
+  else if(a==='exp'){ T.exp[I]=[gv('g0')||T.exp[I][0], pnum(gv('g1')), gv('g2')]; }
+  else if(a==='expdel'){ T.exp.splice(I,1); }
+  else if(a==='fam'){
+    const f=T.fam[I]; f.n=gv('g0')||f.n; f.car=gv('g1'); f.pax=pnum(gv('g2'));
+    const sv=gv('g3'); f.seat = sv==='' ? null : pnum(sv); f.s=pnum(gv('g4')); f.m=gv('g5');
+  }
+  else if(a==='act'){ const day=T.act[I], t=gv('g0'), x=gv('g1'); if(x){ if(J==='new') day.s.push([t,x]); else day.s[J]=[t,x]; } }
+  else if(a==='actdel'){ T.act[I].s.splice(J,1); }
+  else return;
+  saveTrips(); gClose(); renderTripBar(); renderUtama(); renderBajet(); renderAktiviti();
+  showToast('Disimpan');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-edit-loc],[data-edit-kep],[data-add-kep],[data-tog-kep],[data-edit-exp],[data-edit-fam],[data-edit-act],[data-add-act]');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.editLoc !== undefined) openLocPop();
+  else if (d.editKep !== undefined) openKepPop(+d.editKep);
+  else if (d.addKep !== undefined) openKepPop('new');
+  else if (d.togKep !== undefined) { const K=kepN(), j=+d.togKep; K[j]={t:K[j].t, ok:!K[j].ok}; saveTrips(); renderUtama(); }
+  else if (d.editExp !== undefined) { e.preventDefault(); openExpPop(+d.editExp); }
+  else if (d.editFam !== undefined) { e.preventDefault(); openFamPop(+d.editFam); }
+  else if (d.editAct !== undefined) { const [a,c]=d.editAct.split('-').map(Number); openActPop(a,c); }
+  else if (d.addAct !== undefined) openActPop(+d.addAct, 'new');
+});
+
+function renderAktiviti(){
+  const T = cur();
+  $('#aktiviti').innerHTML = T.act.map((d,di)=>`
+    <div class="day">${d.d}</div>
+    ${d.s.map(([t,x],si)=>`<div class="slot" style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><h3>${t}</h3><ul><li>${x}</li></ul></div><button class="mini-btn" data-edit-act="${di}-${si}">Edit</button></div>`).join("")}
+    <button class="mini-btn acc" data-add-act="${di}" style="width:100%;margin:2px 0 6px">+ Tambah aktiviti</button>
+  `).join("") + `<p class="note">Jadual ini perancangan sahaja dan boleh berubah mengikut persetujuan semua.</p>`;
+}
+
+let chkQuery = '';
+function renderChecklist(){
+  const T = cur(), list = T.chkList, doneArr = T.chkDone;
+  const done = list.filter((_,i)=>doneArr[i]).length;
+  const pct = list.length ? Math.round(done / list.length * 100) : 0;
+  const filtered = list.map((x,i)=>({x,i})).filter(o=>o.x.toLowerCase().includes(chkQuery.toLowerCase()));
+  $('#checklist').innerHTML = `
+    <div class="card">
+      <h2>Checklist Sebelum Pergi <span>${pct}%</span></h2>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="prog"><span>${done} / ${list.length} siap</span><span>${list.length-done} baki</span></div>
+      <input class="search" id="chkSearch" placeholder="Cari barang..." value="${chkQuery}" style="margin-top:8px">
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input class="search" id="newChk" placeholder="Tambah barang baru..." style="margin:0">
+        <button class="mini-btn acc" id="addChkBtn">+</button>
+      </div>
+    </div>
+    <div class="card">
+      ${filtered.map(({x,i})=>`<div class="row"><div class="chk-lbl" data-i="${i}">
+        <span class="chk ${doneArr[i]?'on':''}">✓</span><div class="t"><b style="font-weight:${doneArr[i]?500:700};opacity:${doneArr[i]?.55:1};text-decoration:${doneArr[i]?'line-through':'none'}">${x}</b></div></div>
+        <button class="mini-btn" data-del-chk="${i}">✕</button></div>`).join("") || '<p class="note">Tiada barang sepadan.</p>'}
+    </div>`;
+  $('#chkSearch').oninput = e => { chkQuery = e.target.value; renderChecklist(); $('#chkSearch').focus(); };
+  $('#addChkBtn').onclick = () => {
+    const v = $('#newChk').value.trim(); if(!v) return;
+    T.chkList.push(v); saveTrips(); renderChecklist();
+  };
+  document.querySelectorAll('[data-del-chk]').forEach(b=>b.onclick=()=>{
+    T.chkList.splice(+b.dataset.delChk,1); saveTrips(); renderChecklist();
+  });
+  document.querySelectorAll('#checklist .chk-lbl').forEach(el=>el.onclick=()=>{
+    const i = el.dataset.i; T.chkDone[i] = !T.chkDone[i]; saveTrips(); renderChecklist();
+  });
+}
+
+/* Backup / Restore & Padam Trip */
+$('#backupBtn').onclick = () => $('#backupModal').classList.add('on');
+$('#closeBackupBtn').onclick = () => $('#backupModal').classList.remove('on');
+$('#exportBtn').onclick = () => {
+  const out = { nm_trips: trips, nm_active_trip: activeId };
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'nik-mat-trips-backup.json'; a.click();
+  showToast('Backup JSON dimuat turun');
+};
+$('#importInput').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.nm_trips) { trips = data.nm_trips; activeId = data.nm_active_trip || trips[0].id; saveTrips(); renderAll(); }
+      $('#backupModal').classList.remove('on'); showToast('Data berjaya diimport');
+    } catch(err){ showToast('Fail JSON tidak sah'); }
+  };
+  r.readAsText(f);
+};
+let dTripConfirm = false;
+$('#delTripBtn').onclick = e => {
+  if (trips.length <= 1) { showToast('Mesti ada sekurang-kurangnya 1 trip'); return; }
+  if (!dTripConfirm) { dTripConfirm=true; e.target.textContent='Sahkan Padam?'; setTimeout(()=>{dTripConfirm=false;e.target.textContent='🗑 Padam Trip Ini';},2500); }
+  else {
+    trips = trips.filter(t => t.id !== activeId);
+    activeId = trips[0].id;
+    saveTrips(); $('#backupModal').classList.remove('on'); renderAll(); showToast('Trip dipadam');
+  }
+};
+let rAll = false;
+$('#resetAllBtn').onclick = e => {
+  if(!rAll){ rAll=true; e.target.textContent='Sahkan Reset?'; setTimeout(()=>{rAll=false;e.target.textContent='Reset Asal';},2500); }
+  else { localStorage.clear(); location.reload(); }
+};
+
+function renderAll(){
+  renderTripBar(); renderUtama(); renderBajet(); renderTempat(); renderAktiviti(); renderChecklist();
+}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on', x===b));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on', s.id===b.dataset.t));
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// ===== Firebase sync (Realtime Database) =====
+const FB_URL = 'https://family-nikmat-default-rtdb.asia-southeast1.firebasedatabase.app/';
+let fbReady = false, fbRef = null, lastRemote = null;
+try {
+  firebase.initializeApp({ databaseURL: FB_URL });
+  // Data disimpan sebagai satu string JSON supaya array kosong / kosong-kosong tidak hilang
+  fbRef = firebase.database().ref('nm_trips_json');
+} catch (e) { console.warn('Firebase tidak dapat disambung', e); }
+
+function fbPush(){
+  if (!fbRef || !fbReady) return;
+  const json = JSON.stringify(trips);
+  if (json === lastRemote) return;
+  lastRemote = json;
+  fbRef.set(json).catch(err => console.warn('Gagal simpan ke Firebase', err));
+}
+
+if (fbRef) {
+  fbRef.on('value', snap => {
+    const remote = snap.val();
+    const first = !fbReady;
+    fbReady = true;
+    if (typeof remote === 'string' && remote) {
+      if (remote === lastRemote) return;
+      try {
+        const parsed = JSON.parse(remote);
+        if (Array.isArray(parsed) && parsed.length) {
+          lastRemote = remote;
+          trips = parsed;
+          if (!trips.find(t => t.id === activeId)) activeId = trips[0].id;
+          store.set('nm_trips', trips);
+          renderAll();
+          if (!first) showToast('Data dikemaskini');
+        }
+      } catch (e) { console.warn('Data Firebase tidak sah', e); }
+    } else if (first) {
+      // Belum ada data di Firebase: muat naik data peranti ini
+      fbPush();
+    }
+  });
+}
+
+renderAll();
+</script>
+</body>
+</html>
