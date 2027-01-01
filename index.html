@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="SEPAKAT">
+<meta name="apple-mobile-web-app-title" content="Nik Mat">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -502,6 +502,7 @@ html,body{touch-action:pan-x pan-y;}
     <div class="hdr-btns">
       <button class="icon-btn" id="bannerBtn" aria-label="Gambar Header" title="Tukar &amp; Adjust Gambar Header">🖼️</button>
       <button class="icon-btn" id="backupBtn" aria-label="Backup Data" title="Backup / Restore">💾</button>
+      <button class="icon-btn" id="syncBtn" aria-label="Force sync" title="Force sync (tarik data terkini)">🔄</button>
       <button class="icon-btn" id="themeBtn" aria-label="Tukar tema" title="Mod Gelap/Terang">🌙</button>
     </div>
   </div>
@@ -1449,11 +1450,8 @@ function chkDelete(id){
   if (chkRef) chkRef.child(id).remove();
 }
 function getNama(){
-  let n = store.get('nm_nama', '');
-  if (!n) {
-    n = (prompt('Nama awak (untuk tanda siap dalam checklist):') || '').trim();
-    if (n) store.set('nm_nama', n);
-  }
+  const n = store.get('nm_nama', '');
+  if (!n) { whoOpen(''); showToast('Masukkan nama awak dulu'); }   // guna skrin dalam app, bukan prompt()
   return n;
 }
 
@@ -1830,6 +1828,46 @@ try {
     });
   }
 } catch (e) { console.warn('Checklist sync gagal', e); }
+
+// ===== Force sync (tarik data terkini dari Firebase, hantar yang belum) =====
+function forceSync(){
+  const btn = document.getElementById('syncBtn');
+  if (!fbRef || !firebase.apps.length) { showToast('Firebase tidak disambung'); return; }
+  btn.disabled = true; btn.textContent = '⏳';
+  const tripsP = fbRef.once('value');
+  const chkP = chkRef ? chkRef.once('value') : Promise.resolve(null);
+  Promise.all([tripsP, chkP]).then(([snap, chkSnap]) => {
+    // 1) Trip data: guna versi Firebase, atau hantar versi peranti jika Firebase kosong
+    const remote = snap.val();
+    if (typeof remote === 'string' && remote) {
+      const parsed = JSON.parse(remote);
+      if (Array.isArray(parsed) && parsed.length) {
+        lastRemote = remote;
+        trips = parsed;
+        if (!trips.find(t => t.id === activeId)) activeId = trips[0].id;
+        store.set('nm_trips', trips);
+      }
+    } else {
+      lastRemote = null; fbPush();
+    }
+    // 2) Checklist: gabung item Firebase dengan item peranti, hantar item yang belum ada
+    if (chkRef && chkSnap) {
+      const rc = chkSnap.val() || {};
+      Object.values(chkItems).forEach(it => { if (!rc[it.id]) chkRef.child(it.id).set(it); });
+      chkItems = { ...chkItems, ...rc };
+      store.set('nm_chk_items', chkItems);
+    }
+    fbReady = true;
+    renderAll();
+    showToast('Data disegerakkan ✓');
+  }).catch(err => {
+    console.warn('Force sync gagal', err);
+    showToast('Gagal sync. Semak sambungan internet.');
+  }).then(() => {
+    btn.disabled = false; btn.textContent = '🔄';
+  });
+}
+document.getElementById('syncBtn').onclick = forceSync;
 
 renderAll();
 </script>
