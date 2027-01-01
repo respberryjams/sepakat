@@ -1543,6 +1543,16 @@ $('#resetAllBtn').onclick = e => {
   else { localStorage.clear(); location.reload(); }
 };
 
+/* ===== Dialog sahkan dalam app (ganti confirm() asli) ===== */
+function appConfirm(msg, onOk, okLabel){
+  gm(`<h3>${msg}</h3>
+    <div class="fin-quick" style="margin-top:16px;justify-content:flex-end">
+      <button class="mini-btn" type="button" id="cfNo">Batal</button>
+      <button class="mini-btn warn" type="button" id="cfYes">${okLabel||'Padam'}</button>
+    </div>`);
+  document.getElementById('cfNo').onclick=()=>gClose();
+  document.getElementById('cfYes').onclick=()=>{ gClose(); onOk(); };
+}
 /* ===== FINANCE TAB ===== */
 const finRM = n => (n<0?'-':'') + RM(Math.abs(n));
 function finLog(T){ if(!Array.isArray(T.pay)) T.pay=[]; return T.pay; }
@@ -1608,8 +1618,7 @@ function finOpenMember(i){
     finAddPay(i, amt, note || (k==='lunas' ? 'Lunas' : ''));
   });
   box.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{
-    if(!confirm('Padam rekod bayaran ini?')) return;
-    finDelPay(+b.dataset.fd); finOpenMember(i);
+    appConfirm('Padam rekod bayaran ini?', ()=>{ finDelPay(+b.dataset.fd); finOpenMember(i); });
   });
 }
 function finOpenAll(){
@@ -1665,8 +1674,7 @@ function renderFinance(){
   el.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>finOpenMember(+b.dataset.fm));
   el.querySelectorAll('.fin-chips button').forEach(b=>b.onclick=()=>{ document.getElementById('finItem').value=b.dataset.p; });
   el.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{
-    if(!confirm('Padam perbelanjaan ini?')) return;
-    cur().exp.splice(+b.dataset.fx,1); finCommit();
+    appConfirm('Padam perbelanjaan ini?', ()=>{ cur().exp.splice(+b.dataset.fx,1); finCommit(); });
   });
   document.getElementById('finAllTx').onclick=finOpenAll;
   document.getElementById('finAddExp').onclick=()=>{
