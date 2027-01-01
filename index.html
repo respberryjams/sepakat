@@ -1334,13 +1334,13 @@ function gm(html){
 }
 const q = s => String(s??'').replace(/"/g,'&quot;');
 function openLocPop(){
-  gm(`<h3>Lokasi</h3><label>Lokasi</label><input class="search" id="g0" value="${q(locTxt())}">
+  gm(`<h3>Lokasi</h3><label>Lokasi</label><textarea class="search" id="g0" rows="4" style="min-height:120px;resize:vertical;line-height:1.5">${locTxt()}</textarea>
   <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="loc">Simpan</button><button class="mini-btn" data-g="close">Batal</button></div>`);
 }
 function openKepPop(i){
   const K=kepN(); const k=i==='new'?{t:'',ok:false}:K[i];
   gm(`<h3>${i==='new'?'Tambah keputusan':'Edit keputusan'}</h3>
-  <label>Keputusan</label><input class="search" id="g0" value="${q(k.t)}">
+  <label>Keputusan</label><textarea class="search" id="g0" rows="4" style="min-height:120px;resize:vertical;line-height:1.5">${k.t||''}</textarea>
   <label>Status</label><select class="search" id="g1">
     <option value="0" ${k.ok?'':'selected'}>Belum putus</option>
     <option value="1" ${k.ok?'selected':''}>Dah setuju</option>
@@ -1352,7 +1352,7 @@ function openExpPop(i){
   gm(`<h3>Edit belanja</h3>
   <label>Item</label><input class="search" id="g0" value="${q(e[0])}">
   <label>Jumlah (RM)</label><input class="search" id="g1" inputmode="numeric" value="${q(e[1])}">
-  <label>Nota</label><input class="search" id="g2" value="${q(e[2]||'')}">
+  <label>Nota</label><textarea class="search" id="g2" rows="4" style="min-height:110px;resize:vertical;line-height:1.5">${e[2]||''}</textarea>
   <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="exp" data-i="${i}">Simpan</button><button class="mini-btn warn" data-g="expdel" data-i="${i}">Padam</button><button class="mini-btn" data-g="close">Batal</button></div>`);
 }
 function openFamPop(i){
@@ -1834,8 +1834,12 @@ function forceSync(){
   const btn = document.getElementById('syncBtn');
   if (!fbRef || !firebase.apps.length) { showToast('Firebase tidak disambung'); return; }
   btn.disabled = true; btn.textContent = '⏳';
-  const tripsP = fbRef.once('value');
-  const chkP = chkRef ? chkRef.once('value') : Promise.resolve(null);
+  if (!navigator.onLine) { btn.disabled = false; btn.textContent = '🔄'; showToast('Tiada sambungan internet'); return; }
+  // Setiap bacaan ditangkap secara berasingan supaya mesej ralat tunjuk punca sebenar
+  const tripsP = fbRef.once('value').catch(err => { throw new Error('Data trip: ' + (err.code || err.message)); });
+  const chkP = chkRef
+    ? chkRef.once('value').catch(err => { throw new Error('Checklist: ' + (err.code || err.message)); })
+    : Promise.resolve(null);
   Promise.all([tripsP, chkP]).then(([snap, chkSnap]) => {
     // 1) Trip data: guna versi Firebase, atau hantar versi peranti jika Firebase kosong
     const remote = snap.val();
@@ -1861,8 +1865,8 @@ function forceSync(){
     renderAll();
     showToast('Data disegerakkan ✓');
   }).catch(err => {
-    console.warn('Force sync gagal', err);
-    showToast('Gagal sync. Semak sambungan internet.');
+    console.error('Force sync gagal', err);
+    showToast('Gagal sync: ' + (err.message || err));
   }).then(() => {
     btn.disabled = false; btn.textContent = '🔄';
   });
