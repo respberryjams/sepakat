@@ -186,7 +186,7 @@ nav{
   position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));
   left:50%;transform:translateX(-50%);
   width:calc(100% - 20px);max-width:560px;
-  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:4px;
   padding:6px;background:#1a1410;border-radius:24px;
   border:2px solid #1a1410;
   box-shadow:0 12px 28px rgba(0,0,0,.32);z-index:30;
@@ -461,6 +461,36 @@ html,body{touch-action:pan-x pan-y;}
   padding:10px 18px;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;box-shadow:4px 4px 0 var(--shadow);cursor:pointer}
 #pasangHint{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;display:none;
   background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:4px 4px 0 var(--shadow)}
+/* ===== Finance ===== */
+.fin-cash{background:#1a1410;color:#fff1d6;border-radius:16px;padding:14px 16px;margin-bottom:12px;border:2px solid var(--line);box-shadow:4px 4px 0 var(--shadow)}
+.fin-cash small{display:block;opacity:.8;font-weight:700;font-size:.78rem}
+.fin-cash b{display:block;font-size:1.7rem;font-weight:800;margin-top:2px}
+.fin-cash b.neg{color:#ff8a9c}
+.fin-pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.fin-pill{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:16px;box-shadow:3px 3px 0 var(--shadow);background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer;min-width:0}
+.fin-pill .fdot{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid var(--line);background:#fff}
+.fin-pill .fin-txt{min-width:0;display:flex;flex-direction:column}
+.fin-pill b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-pill small{font-size:.72rem;opacity:.85;font-weight:600}
+.fin-pill.ok{background:var(--ok);color:#fff}
+.fin-pill.mid{background:var(--yel);color:#1a1410}
+.fin-pill.warn{background:var(--warn);color:#fff}
+.fin-pill.mid .fdot{background:#1a1410}
+.fin-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fin-chips button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font-family:inherit;font-size:.74rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--shadow)}
+.fin-form{display:grid;grid-template-columns:1fr 90px auto;gap:6px;margin-top:8px}
+.fin-form .search{margin:0}
+.fin-form .fin-note{grid-column:1/-1}
+.fin-quick{display:flex;flex-wrap:wrap;gap:8px}
+.fin-custom{display:flex;gap:6px;margin-top:8px}
+.fin-custom .search{margin:0;flex:1}
+.fin-hist{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:2px dotted var(--line)}
+.fin-hist:last-child{border-bottom:0}
+.fin-hist .t{flex:1;min-width:0}
+.fin-hist .t small{display:block;color:var(--mut)}
+.fin-bal{font-size:.74rem;color:var(--mut);white-space:nowrap}
+.amt.in{color:var(--ok)}
+.amt.out{color:var(--warn)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -488,6 +518,7 @@ html,body{touch-action:pan-x pan-y;}
 <main>
   <section id="utama" class="on"></section>
   <section id="bajet"></section>
+  <section id="finance"></section>
   <section id="tempat"></section>
   <section id="aktiviti"></section>
   <section id="checklist"></section>
@@ -514,6 +545,10 @@ html,body{touch-action:pan-x pan-y;}
   <button data-t="checklist">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
     <span>Semak</span>
+  </button>
+  <button data-t="finance">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.5 6 4.3 0 1.3-1.3 2.2-3 2.2-1.5 0-2.6-.6-3-1.6M12 6v2M12 16v2"/></svg>
+    <span>Finance</span>
   </button>
 </nav>
 
@@ -611,6 +646,16 @@ html,body{touch-action:pan-x pan-y;}
 <button id="pasangBtn">📲 Pasang App</button>
 <div id="pasangHint">Di iPhone: tekan ikon Kongsi (Share) di bawah, kemudian pilih <b>Add to Home Screen</b>.
 <button onclick="this.parentElement.style.display='none'" style="float:right;border:0;background:none;font-size:16px;cursor:pointer">✕</button></div>
+
+<!-- Skrin nama pengguna (wajib kali pertama) -->
+<div class="modal" id="whoModal" style="z-index:1000">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+    <h3 id="whoTitle">👋 Siapa awak?</h3>
+    <p class="note" style="margin-top:0">Masukkan nama penuh awak supaya ahli keluarga yang lain tahu siapa yang tanda checklist dan rekod bayaran.</p>
+    <input class="search" id="whoIn" type="text" maxlength="24" placeholder="Contoh: Irfan" autocomplete="name" style="margin:8px 0 12px">
+    <button class="mini-btn acc" id="whoSave" type="button" style="width:100%;padding:10px;font-size:.9rem">Masuk</button>
+  </div>
+</div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -1158,6 +1203,7 @@ function renderUtama(){
 
 function renderBajet(){
   const T = cur(), fam = T.fam, amt = T.amt, exp = T.exp;
+  renderFinance();
   const target = fam.reduce((s,f)=>s+(+f.s||0),0) || 1;
   const col = fam.reduce((s,f,i)=>s+(+amt[i]||0),0);
   const spent = exp.reduce((x,e)=>x+(+e[1]||0),0);
@@ -1371,37 +1417,91 @@ function renderAktiviti(){
 }
 
 let chkQuery = '';
+let chkItems = store.get('nm_chk_items', null) || {};   // { id: {id, trip, t, by, at, ord} }
+let chkRef = null;
+const chkUid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtWhen = t => t ? new Date(t).toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+
+// Tukar format lama (chkList + chkDone dalam trip) kepada item berasingan
+function chkMigrate(){
+  let changed = false;
+  trips.forEach(T => {
+    if (Array.isArray(T.chkList)) {
+      T.chkList.forEach((t,i) => {
+        const id = chkUid();
+        chkItems[id] = { id, trip: T.id, t, by: (T.chkDone && T.chkDone[i]) ? 'Tidak diketahui' : null, at: null, ord: i };
+      });
+      delete T.chkList; delete T.chkDone; changed = true;
+    }
+  });
+  if (changed) { store.set('nm_chk_items', chkItems); saveTrips(); }
+}
+
+function chkSave(item){
+  chkItems[item.id] = item;
+  store.set('nm_chk_items', chkItems);
+  if (chkRef) chkRef.child(item.id).set(item);   // hanya item ini dihantar, bukan seluruh senarai
+}
+function chkDelete(id){
+  delete chkItems[id];
+  store.set('nm_chk_items', chkItems);
+  if (chkRef) chkRef.child(id).remove();
+}
+function getNama(){
+  let n = store.get('nm_nama', '');
+  if (!n) {
+    n = (prompt('Nama awak (untuk tanda siap dalam checklist):') || '').trim();
+    if (n) store.set('nm_nama', n);
+  }
+  return n;
+}
+
 function renderChecklist(){
-  const T = cur(), list = T.chkList, doneArr = T.chkDone;
-  const done = list.filter((_,i)=>doneArr[i]).length;
-  const pct = list.length ? Math.round(done / list.length * 100) : 0;
-  const filtered = list.map((x,i)=>({x,i})).filter(o=>o.x.toLowerCase().includes(chkQuery.toLowerCase()));
+  chkMigrate();
+  const T = cur();
+  const all = Object.values(chkItems).filter(x => x.trip === T.id).sort((a,b)=>(a.ord||0)-(b.ord||0));
+  const done = all.filter(x => x.by).length;
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  const q = chkQuery.toLowerCase();
+  const filtered = all.filter(x => x.t.toLowerCase().includes(q));
   $('#checklist').innerHTML = `
     <div class="card">
       <h2>Checklist Sebelum Pergi <span>${pct}%</span></h2>
       <div class="bar"><i style="width:${pct}%"></i></div>
-      <div class="prog"><span>${done} / ${list.length} siap</span><span>${list.length-done} baki</span></div>
-      <input class="search" id="chkSearch" placeholder="Cari barang..." value="${chkQuery}" style="margin-top:8px">
+      <div class="prog"><span>${done} / ${all.length} siap</span><span>${all.length-done} baki</span></div>
+      <input class="search" id="chkSearch" placeholder="Cari barang..." value="${escH(chkQuery)}" style="margin-top:8px">
       <div style="display:flex;gap:6px;margin-top:6px">
         <input class="search" id="newChk" placeholder="Tambah barang baru..." style="margin:0">
         <button class="mini-btn acc" id="addChkBtn">+</button>
       </div>
     </div>
     <div class="card">
-      ${filtered.map(({x,i})=>`<div class="row"><div class="chk-lbl" data-i="${i}">
-        <span class="chk ${doneArr[i]?'on':''}">✓</span><div class="t"><b style="font-weight:${doneArr[i]?500:700};opacity:${doneArr[i]?.55:1};text-decoration:${doneArr[i]?'line-through':'none'}">${x}</b></div></div>
-        <button class="mini-btn" data-del-chk="${i}">✕</button></div>`).join("") || '<p class="note">Tiada barang sepadan.</p>'}
+      ${filtered.map(x => `<div class="row"><div class="chk-lbl" data-id="${x.id}">
+        <span class="chk ${x.by?'on':''}">✓</span><div class="t"><b style="font-weight:${x.by?500:700};opacity:${x.by?.55:1};text-decoration:${x.by?'line-through':'none'}">${escH(x.t)}</b>
+        ${x.by ? `<small style="display:block;opacity:.7;font-size:12px">✓ ${escH(x.by)} · ${fmtWhen(x.at)}</small>` : ''}
+        </div></div>
+        <button class="mini-btn" data-del-chk="${x.id}">✕</button></div>`).join("") || '<p class="note">Tiada barang sepadan.</p>'}
     </div>`;
+
   $('#chkSearch').oninput = e => { chkQuery = e.target.value; renderChecklist(); $('#chkSearch').focus(); };
   $('#addChkBtn').onclick = () => {
-    const v = $('#newChk').value.trim(); if(!v) return;
-    T.chkList.push(v); saveTrips(); renderChecklist();
+    const v = $('#newChk').value.trim(); if (!v) return;
+    chkSave({ id: chkUid(), trip: T.id, t: v, by: null, at: null, ord: Date.now() });
+    renderChecklist();
   };
-  document.querySelectorAll('[data-del-chk]').forEach(b=>b.onclick=()=>{
-    T.chkList.splice(+b.dataset.delChk,1); saveTrips(); renderChecklist();
+  document.querySelectorAll('[data-del-chk]').forEach(b => b.onclick = () => {
+    chkDelete(b.dataset.delChk); renderChecklist();
   });
-  document.querySelectorAll('#checklist .chk-lbl').forEach(el=>el.onclick=()=>{
-    const i = el.dataset.i; T.chkDone[i] = !T.chkDone[i]; saveTrips(); renderChecklist();
+  document.querySelectorAll('#checklist .chk-lbl').forEach(el => el.onclick = () => {
+    const item = chkItems[el.dataset.id]; if (!item) return;
+    if (item.by) {
+      chkSave({ ...item, by: null, at: null });          // batal tanda
+    } else {
+      const nama = getNama(); if (!nama) return;
+      chkSave({ ...item, by: nama, at: Date.now() });    // tanda siap + nama + masa
+    }
+    renderChecklist();
   });
 }
 
@@ -1443,8 +1543,167 @@ $('#resetAllBtn').onclick = e => {
   else { localStorage.clear(); location.reload(); }
 };
 
+/* ===== FINANCE TAB ===== */
+const finRM = n => (n<0?'-':'') + RM(Math.abs(n));
+function finLog(T){ if(!Array.isArray(T.pay)) T.pay=[]; return T.pay; }
+function finTs(ts){ return ts ? new Date(ts).toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : ''; }
+function finSum(T){
+  const target = T.fam.reduce((s,f)=>s+(+f.s||0),0);
+  const col = T.fam.reduce((s,f,i)=>s+(+T.amt[i]||0),0);
+  const spent = (T.exp||[]).reduce((s,e)=>s+(+e[1]||0),0);
+  const lunas = T.fam.filter((f,i)=>(+f.s||0)>0 && (+T.amt[i]||0)>=(+f.s||0)).length;
+  return { target, col, spent, cash: col-spent, out: Math.max(0,target-col), lunas };
+}
+function finTx(T){
+  const log = finLog(T), list = [];
+  // Jumlah lama dalam Bajet yang belum ada rekod tarikh
+  T.fam.forEach((f,i)=>{
+    const logged = log.filter(p=>p.n===f.n).reduce((s,p)=>s+(+p.a||0),0);
+    const gap = (+T.amt[i]||0) - logged;
+    if (gap > 0) list.push({ kind:'pay', label:f.n, note:'Bayaran lama (tanpa tarikh)', amt:gap, ts:0 });
+  });
+  log.forEach(p=>list.push({ kind:'pay', label:p.n, note:p.t||'', amt:+p.a||0, ts:p.ts||0 }));
+  (T.exp||[]).forEach(e=>list.push({ kind:'exp', label:e[0], note:e[2]||'', amt:-(+e[1]||0), ts:e[3]||0 }));
+  list.sort((a,b)=>a.ts-b.ts);
+  let bal=0; list.forEach(x=>{ bal+=x.amt; x.bal=bal; });
+  return list;
+}
+function finCommit(){ saveTrips(); renderFinance(); renderUtama(); }
+function finAddPay(i, amt, note){
+  const T=cur(), f=T.fam[i]; if(!f || !(amt>0)) return;
+  T.amt[i]=(+T.amt[i]||0)+amt;
+  finLog(T).push({ n:f.n, a:amt, t:note||'', ts:Date.now() });
+  finCommit(); showToast('Bayaran '+RM(amt)+' untuk '+f.n);
+}
+function finDelPay(idx){
+  const T=cur(), log=finLog(T), p=log[idx]; if(!p) return;
+  const fi=T.fam.findIndex(f=>f.n===p.n);
+  if(fi>=0) T.amt[fi]=Math.max(0,(+T.amt[fi]||0)-(+p.a||0));
+  log.splice(idx,1); finCommit(); showToast('Rekod dipadam');
+}
+function finOpenMember(i){
+  const T=cur(), f=T.fam[i]; if(!f) return;
+  const p=+T.amt[i]||0, s=+f.s||0, rem=Math.max(0,s-p), lunas=s>0 && p>=s;
+  const hist = finLog(T).map((x,idx)=>({x,idx})).filter(o=>o.x.n===f.n).reverse();
+  const tag = lunas ? '<span class="tag ok">Lunas</span>' : p>0 ? '<span class="tag">Separuh</span>' : '<span class="tag warn">Belum bayar</span>';
+  gm(`<h3>${f.n}</h3>
+    <p class="note" style="margin-top:0">${f.pax} pax${f.m?' · '+f.m:''}</p>
+    <div class="prog"><span><b>${RM(p)}</b> / ${RM(s)}</span>${tag}</div>
+    <div class="bar"><i style="width:${s?Math.min(100,Math.round(p/s*100)):0}%"></i></div>
+    <p class="note">Baki ${RM(rem)}</p>
+    <div class="fin-quick" style="margin-top:12px">
+      ${[10,20,50].map(a=>`<button class="mini-btn acc" data-fq="${a}">+RM${a}</button>`).join('')}
+      ${rem>0?`<button class="mini-btn dark" data-fq="lunas">Lunas (${RM(rem)})</button>`:''}
+    </div>
+    <div class="fin-custom"><input class="search" id="fCust" type="number" min="0" placeholder="Jumlah lain (RM)"><button class="mini-btn dark" data-fq="custom">Tambah</button></div>
+    <input class="search" id="fNote" placeholder="Nota (pilihan), cth: Tunai / TnG" style="margin-top:8px">
+    <h3 style="margin:16px 0 4px;font-size:1rem">Sejarah bayaran</h3>
+    ${hist.length ? hist.map(o=>`<div class="fin-hist"><div class="t"><b>${RM(o.x.a)}</b><small>${finTs(o.x.ts)||'Tiada tarikh'}${o.x.t?' · '+o.x.t:''}</small></div><button class="mini-btn" data-fd="${o.idx}">✕</button></div>`).join('') : '<p class="note">Belum ada rekod bayaran.</p>'}`);
+  const box=document.getElementById('gBox');
+  box.querySelectorAll('[data-fq]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.fq, note=(box.querySelector('#fNote').value||'').trim();
+    const amt = k==='custom' ? (parseFloat(box.querySelector('#fCust').value)||0) : k==='lunas' ? rem : +k;
+    if(!(amt>0)){ showToast('Masukkan jumlah bayaran'); return; }
+    gClose();
+    finAddPay(i, amt, note || (k==='lunas' ? 'Lunas' : ''));
+  });
+  box.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{
+    if(!confirm('Padam rekod bayaran ini?')) return;
+    finDelPay(+b.dataset.fd); finOpenMember(i);
+  });
+}
+function finOpenAll(){
+  const tx=finTx(cur()).slice().reverse();
+  gm(`<h3>Aktiviti kewangan</h3>
+    <p class="note" style="margin-top:0">${tx.length} transaksi, terbaru di atas. Bal = baki tunai selepas transaksi itu.</p>
+    ${tx.length ? tx.map(x=>`<div class="fin-hist"><div class="t"><b>${x.label}</b><small>${finTs(x.ts)||'Tiada tarikh'}${x.note?' · '+x.note:''}</small></div><div style="text-align:right"><div class="amt ${x.amt>=0?'in':'out'}">${x.amt>=0?'+':'-'}${RM(Math.abs(x.amt))}</div><div class="fin-bal">Bal ${finRM(x.bal)}</div></div></div>`).join('') : '<p class="note">Tiada transaksi lagi.</p>'}`);
+}
+function renderFinance(){
+  const el=document.getElementById('finance'); if(!el) return;
+  const T=cur(), sm=finSum(T), log=finLog(T);
+  const pct = sm.target ? Math.min(100, Math.round(sm.col/sm.target*100)) : 0;
+  const presets=['Makan','Homestay','Minyak','Tol','Lain-lain'];
+  const pills = T.fam.map((f,i)=>{
+    const p=+T.amt[i]||0, s=+f.s||0, cls = s && p>=s ? 'ok' : p>0 ? 'mid' : 'warn';
+    const lbl = cls==='ok' ? 'Lunas' : cls==='mid' ? 'Separuh' : 'Belum bayar';
+    return `<button class="fin-pill ${cls}" data-fm="${i}"><span class="fdot"></span><span class="fin-txt"><b>${f.n}</b><small>${lbl} · ${RM(p)} / ${RM(s)}</small></span></button>`;
+  }).join('');
+  const recent = log.slice(-5).reverse().map(p=>`<div class="row"><div class="t"><b>${p.n}</b><small>${finTs(p.ts)||'Tiada tarikh'}${p.t?' · '+p.t:''}</small></div><div class="amt in">+${RM(p.a)}</div></div>`).join('');
+  const exps = (T.exp||[]).map((e,i)=>`<div class="row"><div class="t"><b>${e[0]}</b><small>${e[2]?e[2]:''}${e[3]?(e[2]?' · ':'')+finTs(e[3]):''}</small></div><div class="amt out">-${RM(e[1])}</div><button class="mini-btn" data-fx="${i}">✕</button></div>`).join('');
+
+  el.innerHTML=`
+  <div class="fin-cash"><small>Baki tunai (dikutip − belanja)</small><b class="${sm.cash<0?'neg':''}">${finRM(sm.cash)}</b></div>
+  <div class="card"><h2>Ringkasan Finance</h2>
+    <div class="grid">
+      <div class="stat mint"><b>${RM(sm.col)}</b><span>Dikutip</span></div>
+      <div class="stat yel"><b>${RM(sm.out)}</b><span>Baki sasaran</span></div>
+      <div class="stat"><b>${RM(sm.spent)}</b><span>Belanja</span></div>
+      <div class="stat"><b>${RM(sm.target)}</b><span>Sasaran</span></div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="prog"><span>${pct}% daripada ${RM(sm.target)}</span><span>${sm.lunas} / ${T.fam.length} lunas</span></div>
+  </div>
+  <div class="card"><h2>Status Keluarga</h2>
+    <p class="note" style="margin-top:0">Hijau = lunas · Kuning = separuh · Merah = belum bayar. Tekan nama untuk detail dan tambah bayaran.</p>
+    <div class="fin-pills">${pills || '<p class="note">Tiada keluarga lagi.</p>'}</div>
+  </div>
+  <div class="card"><h2>Log Pembayaran</h2>
+    ${recent || '<p class="note">Belum ada rekod bayaran.</p>'}
+    <div style="margin-top:10px"><button class="mini-btn acc" id="finAllTx">Lihat aktiviti penuh</button></div>
+  </div>
+  <div class="card"><h2>Perbelanjaan</h2>
+    <div class="fin-chips">${presets.map(p=>`<button type="button" data-p="${p}">${p}</button>`).join('')}</div>
+    <div class="fin-form">
+      <input class="search" id="finItem" placeholder="Item belanja..." style="margin:0">
+      <input class="search" id="finAmt" type="number" min="0" step="0.01" placeholder="RM" style="margin:0">
+      <button class="mini-btn acc" id="finAddExp">+</button>
+      <input class="search fin-note" id="finNote" placeholder="Nota (pilihan)" style="margin:0">
+    </div>
+    <div style="margin-top:10px">${exps || '<p class="note">Tiada perbelanjaan lagi.</p>'}</div>
+  </div>`;
+
+  el.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>finOpenMember(+b.dataset.fm));
+  el.querySelectorAll('.fin-chips button').forEach(b=>b.onclick=()=>{ document.getElementById('finItem').value=b.dataset.p; });
+  el.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{
+    if(!confirm('Padam perbelanjaan ini?')) return;
+    cur().exp.splice(+b.dataset.fx,1); finCommit();
+  });
+  document.getElementById('finAllTx').onclick=finOpenAll;
+  document.getElementById('finAddExp').onclick=()=>{
+    const n=document.getElementById('finItem').value.trim();
+    const v=parseFloat(document.getElementById('finAmt').value)||0;
+    const note=document.getElementById('finNote').value.trim();
+    if(!n){ showToast('Tulis nama item'); return; }
+    cur().exp.push([n, v, note, Date.now()]); finCommit(); showToast('Perbelanjaan ditambah');
+  };
+}
+
+/* ===== Nama pengguna (wajib kali pertama) ===== */
+function whoOpen(prefill){
+  const m=document.getElementById('whoModal'), inp=document.getElementById('whoIn');
+  inp.value = prefill || '';
+  m.classList.add('on');
+  setTimeout(()=>inp.focus(), 50);
+}
+function whoSave(){
+  const v=document.getElementById('whoIn').value.trim().replace(/\s+/g,' ').slice(0,24);
+  if(v.length<2){ showToast('Tulis nama penuh awak (minimum 2 huruf)'); return; }
+  store.set('nm_nama', v);
+  document.getElementById('whoModal').classList.remove('on');
+  renderAll();
+  showToast('Selamat datang, '+v+'!');
+}
+function whoInit(){
+  document.getElementById('whoSave').onclick=whoSave;
+  document.getElementById('whoIn').addEventListener('keydown',e=>{ if(e.key==='Enter') whoSave(); });
+  const hs=document.getElementById('hdrSub');
+  if(hs){ hs.style.cursor='pointer'; hs.title='Tukar nama'; hs.onclick=()=>whoOpen(store.get('nm_nama','')); }
+  if(!store.get('nm_nama','')) whoOpen('');
+}
+whoInit();
+
 function renderAll(){
-  renderTripBar(); renderUtama(); renderBajet(); renderTempat(); renderAktiviti(); renderChecklist();
+  renderTripBar(); renderUtama(); renderBajet(); renderFinance(); renderTempat(); renderAktiviti(); renderChecklist();
 }
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
@@ -1542,6 +1801,27 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () =>
     navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW gagal', err)));
 }
+
+// ===== Checklist sync (setiap item berasingan) =====
+try {
+  if (typeof firebase !== 'undefined' && firebase.apps.length) {
+    chkRef = firebase.database().ref('nm_chk_items');
+    let chkFirst = true;
+    chkRef.on('value', snap => {
+      const remote = snap.val() || {};
+      if (chkFirst) {
+        chkFirst = false;
+        // Hantar item lokal yang belum ada di Firebase, dan gabung dengan yang sedia ada
+        Object.values(chkItems).forEach(it => { if (!remote[it.id]) chkRef.child(it.id).set(it); });
+        chkItems = { ...chkItems, ...remote };
+      } else {
+        chkItems = remote;
+      }
+      store.set('nm_chk_items', chkItems);
+      renderChecklist();
+    });
+  }
+} catch (e) { console.warn('Checklist sync gagal', e); }
 
 renderAll();
 </script>
