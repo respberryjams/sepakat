@@ -1090,7 +1090,7 @@ function renderUtama(){
       <h2>AJK Reunion <button class="mini-btn" id="toggleEditAjk">${editAjkMode?'Tutup':'✏️ Edit AJK'}</button></h2>
       ${editAjkMode ? `
         <div style="margin-bottom:10px">
-          <small style="font-weight:800">Kepimpinan Utama</small>
+          <small style="font-weight:800">AJK Utama</small>
           ${T.ajkLead.map(([r,n],i)=>`<div style="display:flex;gap:6px;margin-top:4px"><input class="search" data-lr="${i}" value="${r}"><input class="search" data-ln="${i}" value="${n}"></div>`).join('')}
           <small style="font-weight:800;display:block;margin-top:10px">Jawatankuasa Pelaksana</small>
           ${T.ajkExec.map(([r,n],i)=>`<div style="display:flex;gap:6px;margin-top:4px"><input class="search" data-er="${i}" value="${r}"><input class="search" data-en="${i}" value="${n}"></div>`).join('')}
@@ -1098,7 +1098,7 @@ function renderUtama(){
         </div>
       ` : `
         <div class="ajk-hero">
-          <span class="ajk-hero-label">★ Kepimpinan Utama</span>
+          <span class="ajk-hero-label">★ AJK Utama</span>
           <div class="ajk-lead-grid">
             ${T.ajkLead.map(([r,n,c])=>`
               <div class="ajk-lead-card">
