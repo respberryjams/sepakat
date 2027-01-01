@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="SEPAKAT">
+<meta name="apple-mobile-web-app-title" content="Nik Mat">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -297,7 +297,7 @@ nav button.on{background:var(--acc2);color:#1a1410}
 .tag.ok{background:var(--ok);color:#fff}
 .tag.warn{background:var(--warn);color:#fff}
 
-/* === AJK Family Day === */
+/* === AJK REUNION === */
 .ajk-hero{
   background:#1a1410;color:#fff1d6;
   border:2px solid var(--line);border-radius:18px;
@@ -1268,9 +1268,25 @@ function renderBajet(){
 }
 
 let nmEdit=null;
+/* Pautan Google Maps & Waze dijana automatik dari nama tempat */
+const mapsUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const wazeUrl = q => 'https://waze.com/ul?q=' + encodeURIComponent(q) + '&navigate=yes';
+function placeLinks(n, s){
+  const q = [n, s].map(x => (x||'').trim()).filter(Boolean).join(', ');
+  if (!q) return '<span class="muted small">Taip nama tempat untuk jana pautan Maps &amp; Waze</span>';
+  return `<a class="btn" href="${mapsUrl(q)}" target="_blank" rel="noopener" style="margin:0">📍 Google Maps</a>` +
+         `<a class="btn" href="${wazeUrl(q)}" target="_blank" rel="noopener" style="margin:0">Waze</a>`;
+}
+document.addEventListener('input', e => {
+  if (e.target.id !== 'e0' && e.target.id !== 'e1') return;
+  const box = document.getElementById('placePreview'); if (!box) return;
+  box.innerHTML = placeLinks(document.getElementById('e0').value, document.getElementById('e1').value);
+});
+
 function editor(h,i){return `<div class="row" style="flex-direction:column;align-items:stretch">
   <input class="search" id="e0" value="${h.n||''}" placeholder="Nama tempat">
   <input class="search" id="e1" value="${h.s||''}" placeholder="Negeri">
+  <div id="placePreview" class="bank-actions" style="margin:2px 0 6px">${placeLinks(h.n,h.s)}</div>
   <textarea class="search" id="e2" rows="2" placeholder="Bilik / kemudahan" style="min-height:64px;resize:vertical;line-height:1.5">${h.b||''}</textarea>
   <input class="search" id="e3" value="${h.h??''}" placeholder="Harga (RM)" inputmode="numeric">
   <textarea class="search" id="e4" rows="4" placeholder="Nota (boleh tulis panjang)" style="min-height:110px;resize:vertical;line-height:1.5">${h.t||''}</textarea>
@@ -1290,7 +1306,7 @@ function renderTempat(){
       const tag=h.h==null?`<span class="tag">Harga belum jelas</span>`:h.h<=3400?`<span class="tag ok">Dalam bajet</span>`:`<span class="tag warn">Atas bajet</span>`;
       return `<div class="row"><div class="t"><b>${h.n}</b><small>${h.s} · ${h.b}</small><br><small>${h.t||''}</small><br>${tag}
         <div class="bank-actions" style="margin-top:6px">
-          ${h.u?`<a class="btn" href="${h.u}" target="_blank" rel="noopener" style="margin:0">Pautan ↗</a>`:''}
+          ${placeLinks(h.n,h.s)}${h.u?`<a class="btn" href="${h.u}" target="_blank" rel="noopener" style="margin:0">Pautan ↗</a>`:''}
           <button class="mini-btn" data-edit="${i}">Edit</button>
         </div></div>
         <div class="amt">${h.h==null?'Lihat':RM(h.h)}</div></div>`;
