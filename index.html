@@ -1724,7 +1724,16 @@ function whoInit(){
 }
 whoInit();
 
+// Trip yang sudah tersimpan (localStorage / Firebase) kekal dengan tajuk lama; tukar sekali sahaja
+function fixTitles(){
+  let changed = false;
+  trips.forEach(t => {
+    if (t.title === 'Nik Mat Family Reunion 2027') { t.title = 'Nik Mat Family Day 2027'; changed = true; }
+  });
+  if (changed) saveTrips();
+}
 function renderAll(){
+  fixTitles();
   renderTripBar(); renderUtama(); renderBajet(); renderFinance(); renderTempat(); renderAktiviti(); renderChecklist();
 }
 
