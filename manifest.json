@@ -1,6 +1,6 @@
-{
+
   "name": "Nik Mat Family Reunion 2027",
-  "short_name": "Nik Mat",
+  "short_name": "Sepakat",
   "lang": "ms",
   "start_url": "./index.html",
   "scope": "./",
@@ -9,7 +9,17 @@
   "background_color": "#fff1d6",
   "theme_color": "#ff5a36",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
