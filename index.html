@@ -297,7 +297,7 @@ nav button.on{background:var(--acc2);color:#1a1410}
 .tag.ok{background:var(--ok);color:#fff}
 .tag.warn{background:var(--warn);color:#fff}
 
-/* === AJK Family Day === */
+/* === AJK REUNION === */
 .ajk-hero{
   background:#1a1410;color:#fff1d6;
   border:2px solid var(--line);border-radius:18px;
@@ -491,6 +491,10 @@ html,body{touch-action:pan-x pan-y;}
 .fin-bal{font-size:.74rem;color:var(--mut);white-space:nowrap}
 .amt.in{color:var(--ok)}
 .amt.out{color:var(--warn)}
+/* Pemilih masa (scroll) */
+.tpick{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.tpick select{flex:1;font-size:1rem;padding:10px 8px}
+.tcolon{font-weight:800;font-size:1.2rem}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1087,7 +1091,7 @@ function renderUtama(){
     </div>
 
     <div class="card">
-      <h2>AJK Family Day <button class="mini-btn" id="toggleEditAjk">${editAjkMode?'Tutup':'✏️ Edit AJK'}</button></h2>
+      <h2>AJK Reunion <button class="mini-btn" id="toggleEditAjk">${editAjkMode?'Tutup':'✏️ Edit AJK'}</button></h2>
       ${editAjkMode ? `
         <div style="margin-bottom:10px">
           <small style="font-weight:800">AJK Utama</small>
@@ -1165,7 +1169,7 @@ function renderUtama(){
       T.startDate = $('#dStart').value || T.startDate;
       T.endDate = $('#dEnd').value || T.startDate;
       T.dateNote = $('#dNote').value.trim() || `${fmtDate(T.startDate)} – ${fmtDate(T.endDate)}`;
-      editDateMode = false; saveTrips(); renderTripBar(); renderUtama();
+      editDateMode = false; saveTrips(); renderTripBar(); renderUtama(); renderAktiviti();
       showToast('Tarikh dikemas kini');
     };
   }
@@ -1382,10 +1386,54 @@ function openFamPop(i){
   <label>Ahli keluarga</label><textarea class="search" id="g5" rows="3">${f.m||''}</textarea>
   <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="fam" data-i="${i}">Simpan</button><button class="mini-btn" data-g="close">Batal</button></div>`);
 }
+const HOURS12 = Array.from({length:12}, (_,i) => String(i+1));
+const MINS_L  = Array.from({length:60}, (_,i) => String(i).padStart(2,'0'));
+function tOpts(list, sel, blank){
+  return (blank!=null ? `<option value="">${blank}</option>` : '') +
+    list.map(v => `<option value="${v}"${v===sel?' selected':''}>${v}</option>`).join('');
+}
+/* Baca teks masa sedia ada (contoh "9:30 AM – 12:00 PM", "6 ptg", "09:00") kepada format 24 jam */
+function parseRange(txt){
+  const re = /(\d{1,2})[:.](\d{2})\s*(am|pm|a\.m\.|p\.m\.)?/gi;
+  const m = [...String(txt||'').matchAll(re)];
+  const to24 = x => {
+    let h = +x[1]; const ap = (x[3]||'').toLowerCase();
+    if (ap.startsWith('p') && h < 12) h += 12;
+    if (ap.startsWith('a') && h === 12) h = 0;
+    return String(h).padStart(2,'0') + ':' + x[2];
+  };
+  return { a: m[0] ? to24(m[0]) : '09:00', b: m[1] ? to24(m[1]) : '' };
+}
+/* Pemilih: jam (1-12), minit, AM/PM. v = format 24 jam "HH:MM" atau kosong */
+function timePickerHtml(v, prefix, optional){
+  let h = '', mi = '', ap = '';
+  if (v) {
+    const [hh, mm] = v.split(':').map(Number);
+    h = String(hh % 12 === 0 ? 12 : hh % 12);
+    mi = String(mm).padStart(2,'0');
+    ap = hh >= 12 ? 'PM' : 'AM';
+  }
+  const blank = optional ? '--' : null;
+  return `<div class="tpick">
+    <select class="search" id="${prefix}H" style="margin:0">${tOpts(HOURS12, h, blank)}</select>
+    <span class="tcolon">:</span>
+    <select class="search" id="${prefix}M" style="margin:0">${tOpts(MINS_L, mi, blank)}</select>
+    <select class="search" id="${prefix}A" style="margin:0;flex:0 0 78px">${tOpts(['AM','PM'], ap, blank)}</select>
+  </div>`;
+}
+function readTimeVal(){
+  const h1=gv('tsH'), m1=gv('tsM'), a1=gv('tsA');
+  const h2=gv('teH'), m2=gv('teM'), a2=gv('teA');
+  let out = `${h1}:${m1} ${a1}`;
+  if (h2 && m2 && a2) out += ` – ${h2}:${m2} ${a2}`;
+  return out;
+}
 function openActPop(di,si){
   const s=si==='new'?['','']:cur().act[di].s[si];
+  const pr=parseRange(s[0]);
   gm(`<h3>${si==='new'?'Tambah aktiviti':'Edit aktiviti'}</h3>
-  <label>Masa</label><input class="search" id="g0" value="${q(s[0])}" placeholder="cth: 6 ptg – 12 mlm">
+  <label>Masa mula</label>${timePickerHtml(pr.a,'ts',false)}
+  <label>Masa tamat (pilihan)</label>${timePickerHtml(pr.b,'te',true)}
   <label>Aktiviti</label><textarea class="search" id="g1" rows="3">${s[1]}</textarea>
   <div class="bank-actions" style="margin-top:12px"><button class="mini-btn acc" data-g="act" data-i="${di}" data-j="${si}">Simpan</button>${si!=='new'?`<button class="mini-btn warn" data-g="actdel" data-i="${di}" data-j="${si}">Padam</button>`:''}<button class="mini-btn" data-g="close">Batal</button></div>`);
 }
@@ -1404,7 +1452,7 @@ function gAct(a,i,j){
     const f=T.fam[I]; f.n=gv('g0')||f.n; f.car=gv('g1'); f.pax=pnum(gv('g2'));
     const sv=gv('g3'); f.seat = sv==='' ? null : pnum(sv); f.s=pnum(gv('g4')); f.m=gv('g5');
   }
-  else if(a==='act'){ const day=T.act[I], t=gv('g0'), x=gv('g1'); if(x){ if(J==='new') day.s.push([t,x]); else day.s[J]=[t,x]; } }
+  else if(a==='act'){ const day=T.act[I], t=readTimeVal(), x=gv('g1'); if(x){ if(J==='new') day.s.push([t,x]); else day.s[J]=[t,x]; } }
   else if(a==='actdel'){ T.act[I].s.splice(J,1); }
   else return;
   saveTrips(); gClose(); renderTripBar(); renderUtama(); renderBajet(); renderAktiviti();
@@ -1424,10 +1472,18 @@ document.addEventListener('click', e => {
   else if (d.addAct !== undefined) openActPop(+d.addAct, 'new');
 });
 
+const HARI_NAMA=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const BULAN_PENDEK=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];
+function hariLabel(T, i, fallback){
+  if (!T.startDate) return fallback;
+  const [y,m,d] = T.startDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m-1, d+i));
+  return `Hari ${i+1} · ${HARI_NAMA[dt.getUTCDay()]}, ${dt.getUTCDate()} ${BULAN_PENDEK[dt.getUTCMonth()]}`;
+}
 function renderAktiviti(){
   const T = cur();
   $('#aktiviti').innerHTML = T.act.map((d,di)=>`
-    <div class="day">${d.d}</div>
+    <div class="day">${hariLabel(T, di, d.d)}</div>
     ${d.s.map(([t,x],si)=>`<div class="slot" style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><h3>${t}</h3><ul><li>${x}</li></ul></div><button class="mini-btn" data-edit-act="${di}-${si}">Edit</button></div>`).join("")}
     <button class="mini-btn acc" data-add-act="${di}" style="width:100%;margin:2px 0 6px">+ Tambah aktiviti</button>
   `).join("") + `<p class="note">Jadual ini perancangan sahaja dan boleh berubah mengikut persetujuan semua.</p>`;
