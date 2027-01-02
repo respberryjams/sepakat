@@ -1272,6 +1272,52 @@ function renderBajet(){
 }
 
 let nmEdit=null;
+/* Pembahagian bilik (default): bilik dijana dari teks "N bilik" pada homestay */
+function roomCount(h){ const m=String(h.b||'').match(/(\d+)\s*bilik/i); return m ? +m[1] : 0; }
+function roomSpec(h){
+  let out;
+  if (Array.isArray(h.units) && h.units.length){
+    out = [];
+    h.units.forEach(u => { for (let k=1; k<=u.rooms; k++) out.push({ tag: `${u.name} · Bilik ${k}` }); });
+  } else {
+    out = Array.from({length: roomCount(h)}, () => ({ tag:'' }));
+  }
+  (h.extra || []).forEach(nm => out.push({ tag: nm, extra: true }));
+  return out;
+}
+/* Tambah bilik baru (dengan nama lalai) dan simpan */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-addroom]');
+  if (!b) return;
+  const h = cur().homes[+b.dataset.addroom]; if (!h) return;
+  h.extra = (h.extra || []).concat('Bilik Tambahan ' + ((h.extra || []).length + 1));
+  saveTrips(); renderTempat(); showToast('Bilik ditambah');
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-delroom]');
+  if (!b) return;
+  const h = cur().homes[+b.dataset.delroom]; if (!h) return;
+  const total = roomSpec(h).length, baseN = total - (h.extra || []).length;
+  const idx = +b.dataset.roomidx - baseN;
+  if (idx < 0 || !h.extra || !h.extra[idx]) return;
+  appConfirm('Padam bilik "' + h.extra[idx] + '"?', () => {
+    h.extra.splice(idx, 1); saveTrips(); renderTempat(); showToast('Bilik dipadam');
+  });
+});
+function roomsOf(h){
+  const spec = roomSpec(h), old = Array.isArray(h.rooms) ? h.rooms : [];
+  h.rooms = spec.map((sp,i) => ({ who: (old[i] && old[i].who) || '', name: (old[i] && old[i].name) || '', tag: sp.tag, extra: !!sp.extra }));
+  return h.rooms;
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.roomhome !== undefined) {
+    const h = cur().homes[+t.dataset.roomhome]; if (!h) return;
+    const rs = roomsOf(h); const r = rs[+t.dataset.roomidx]; if (!r) return;
+    if (t.dataset.roomname !== undefined) r.name = t.value.trim(); else r.who = t.value.trim();
+    saveTrips();
+  }
+});
 /* Pautan Google Maps & Waze dijana automatik dari nama tempat */
 const mapsUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const wazeUrl = q => 'https://waze.com/ul?q=' + encodeURIComponent(q) + '&navigate=yes';
@@ -1308,12 +1354,21 @@ function renderTempat(){
     ${H.map((h,i)=>{
       if(nmEdit===i) return editor(h,i);
       const tag=h.h==null?`<span class="tag">Harga belum jelas</span>`:h.h<=3400?`<span class="tag ok">Dalam bajet</span>`:`<span class="tag warn">Atas bajet</span>`;
+      const rooms = roomsOf(h), filled = rooms.filter(r=>r.who).length;
+      const roomBlock = true ? `<details open style="background:var(--yel-soft);border-radius:16px;padding:6px 12px 12px;margin:4px 0 14px">
+          <summary style="display:inline-block;cursor:pointer;font-weight:800;font-size:.85rem;background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;margin:6px 0 4px;list-style:none;box-shadow:0 6px 14px rgba(255,90,54,.25)">🛏 Pembahagian bilik (${filled}/${rooms.length} diisi)</summary>
+          ${rooms.map((r,ri)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:8px;background:var(--card);border-radius:12px;padding:6px 8px">
+            <input class="search" data-roomhome="${i}" data-roomidx="${ri}" data-roomname="1" value="${q(r.name || r.tag || ('Bilik '+(ri+1)))}" style="margin:0;flex:0 0 118px;font-size:.8rem;padding:8px 10px" aria-label="Nama bilik">
+            <input class="search" data-roomhome="${i}" data-roomidx="${ri}" value="${q(r.who)}" placeholder="Nama keluarga / ahli" style="margin:0">${r.extra ? `<button class="mini-btn warn" data-delroom="${i}" data-roomidx="${ri}" style="flex:0 0 auto;padding:6px 10px" aria-label="Padam bilik">✕</button>` : ''}
+          </div>`).join('')}
+        <button class="mini-btn acc" data-addroom="${i}" style="margin-top:10px;width:100%">+ Tambah bilik</button>
+        </details>` : '';
       return `<div class="row"><div class="t"><b>${h.n}</b><small>${h.s} · ${h.b}</small><br><small>${h.t||''}</small><br>${tag}
         <div class="bank-actions" style="margin-top:6px">
           ${placeLinks(h.n,h.s)}${h.u?`<a class="btn" href="${h.u}" target="_blank" rel="noopener" style="margin:0">Pautan ↗</a>`:''}
           <button class="mini-btn" data-edit="${i}">Edit</button>
         </div></div>
-        <div class="amt">${h.h==null?'Lihat':RM(h.h)}</div></div>`;
+        <div class="amt">${h.h==null?'Lihat':RM(h.h)}</div></div>${roomBlock}`;
     }).join('') || '<p class="note">Belum ada senarai tempat untuk trip ini.</p>'}
     ${nmEdit==='new'?editor({},'new'):`<button class="reset" id="addHome" style="width:100%">+ Tambah tempat baru</button>`}
   </div>`;
@@ -1788,8 +1843,30 @@ function fixTitles(){
   });
   if (changed) saveTrips();
 }
+function fixHomes(){
+  const UMI = {
+    n: 'Villa Umi Abihome2stay', s: '', b: '10 bilik · 6 unit · max 50 pax', h: null,
+    t: '2 Semi D (12 pax) · 2 Tiny House (7 pax) · 2 Mini House (5 pax) · depan kolam renang',
+    u: '',
+    units: [
+      { name:'Semi D 1', rooms:3 }, { name:'Semi D 2', rooms:3 },
+      { name:'Tiny House 1', rooms:1 }, { name:'Tiny House 2', rooms:1 },
+      { name:'Mini House 1', rooms:1 }, { name:'Mini House 2', rooms:1 }
+    ]
+  };
+  let changed = false;
+  trips.forEach(T => {
+    const flag = 'nm_umi_' + T.id;
+    if (store.get(flag, false)) return;
+    if (!Array.isArray(T.homes)) T.homes = [];
+    if (!T.homes.some(h => String(h.n).toLowerCase().includes('umi'))) T.homes.push(JSON.parse(JSON.stringify(UMI)));
+    store.set(flag, true); changed = true;
+  });
+  if (changed) saveTrips();
+}
 function renderAll(){
   fixTitles();
+  fixHomes();
   renderTripBar(); renderUtama(); renderBajet(); renderFinance(); renderTempat(); renderAktiviti(); renderChecklist();
 }
 
